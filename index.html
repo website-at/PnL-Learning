@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>P&L Mastery — Learn Profit & Loss</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Fraunces:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0b0f;
+  --bg2: #12131a;
+  --bg3: #1a1b25;
+  --card: #16171f;
+  --card-hover: #1e1f2a;
+  --border: #2a2b38;
+  --text: #e8e6f0;
+  --text2: #9b99aa;
+  --text3: #6b6980;
+  --accent: #5cff95;
+  --accent2: #3dd977;
+  --accent-dim: rgba(92,255,149,0.1);
+  --accent-dim2: rgba(92,255,149,0.05);
+  --retail: #ff6b6b;
+  --retail-dim: rgba(255,107,107,0.12);
+  --distributor: #ffa94d;
+  --distributor-dim: rgba(255,169,77,0.12);
+  --roi: #ffd43b;
+  --roi-dim: rgba(255,212,59,0.12);
+  --ecom: #74c0fc;
+  --ecom-dim: rgba(116,192,252,0.12);
+  --meesho: #da77f2;
+  --meesho-dim: rgba(218,119,242,0.12);
+  --lvl1: #5cff95;
+  --lvl2: #74c0fc;
+  --lvl3: #ffa94d;
+  --lvl4: #ff6b6b;
+  --lvl5: #da77f2;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --tab-height: 64px;
+  --font: 'DM Sans', sans-serif;
+  --font-display: 'Fraunces', serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { 
+  font-family: var(--font); 
+  background: var(--bg); 
+  color: var(--text); 
+  overflow: hidden; 
+  height: 100%; 
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* App Shell */
+.app { height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.tab-content { flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: calc(var(--tab-height) + 20px); scroll-behavior: smooth; }
+.page { display: none; padding: 20px 16px; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes flipIn { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
+@keyframes glow { 0%,100% { box-shadow: 0 0 5px var(--accent-dim); } 50% { box-shadow: 0 0 20px var(--accent-dim), 0 0 40px var(--accent-dim2); } }
+
+/* Bottom Tab Bar */
+.tab-bar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  height: var(--tab-height);
+  background: linear-gradient(180deg, rgba(10,11,15,0.9) 0%, rgba(10,11,15,0.98) 100%);
+  backdrop-filter: blur(20px);
+  display: flex; align-items: center; justify-content: space-around;
+  border-top: 1px solid var(--border);
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tab-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 8px 12px; cursor: pointer; transition: all 0.2s;
+  border-radius: 12px; position: relative;
+}
+.tab-item svg { width: 22px; height: 22px; stroke: var(--text3); transition: all 0.2s; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tab-item span { font-size: 10px; font-weight: 600; color: var(--text3); transition: all 0.2s; letter-spacing: 0.5px; }
+.tab-item.active svg { stroke: var(--accent); }
+.tab-item.active span { color: var(--accent); }
+.tab-item.active::before {
+  content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 2px; background: var(--accent); border-radius: 0 0 4px 4px;
+}
+
+/* Typography */
+h1 { font-family: var(--font-display); font-size: 28px; font-weight: 900; line-height: 1.15; letter-spacing: -0.5px; }
+h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.2; }
+h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; }
+.mono { font-family: var(--font-mono); }
+.label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); }
+
+/* Components */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+  transition: all 0.2s;
+}
+.card:hover { border-color: rgba(92,255,149,0.2); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.badge-green { background: var(--accent-dim); color: var(--accent); }
+.badge-blue { background: var(--ecom-dim); color: var(--ecom); }
+.badge-orange { background: var(--distributor-dim); color: var(--distributor); }
+.badge-red { background: var(--retail-dim); color: var(--retail); }
+.badge-purple { background: var(--meesho-dim); color: var(--meesho); }
+.badge-yellow { background: var(--roi-dim); color: var(--roi); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 24px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.2s; font-family: var(--font);
+}
+.btn-primary { background: var(--accent); color: var(--bg); }
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-sm { padding: 8px 14px; font-size: 12px; border-radius: var(--radius-xs); }
+.btn-block { width: 100%; }
+
+.progress-bar {
+  width: 100%; height: 8px; background: var(--bg3); border-radius: 4px; overflow: hidden;
+}
+.progress-bar .fill { height: 100%; border-radius: 4px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.progress-bar .fill-green { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+
+/* Financial Tables */
+.fin-table {
+  width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0;
+}
+.fin-table th {
+  text-align: left; padding: 10px 12px; background: var(--bg3);
+  font-weight: 700; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase;
+  color: var(--text2); border-bottom: 2px solid var(--border);
+}
+.fin-table td {
+  padding: 9px 12px; border-bottom: 1px solid rgba(42,43,56,0.5);
+  color: var(--text);
+}
+.fin-table tr:last-child td { border-bottom: none; }
+.fin-table .total-row { font-weight: 700; background: var(--accent-dim2); }
+.fin-table .total-row td { color: var(--accent); border-top: 2px solid var(--accent); }
+.fin-table .subtotal-row { font-weight: 600; }
+.fin-table .subtotal-row td { border-top: 1px solid var(--border); }
+.fin-table .indent td:first-child { padding-left: 28px; color: var(--text2); }
+.fin-table .negative { color: var(--retail); }
+.fin-table .positive { color: var(--accent); }
+.fin-table .right { text-align: right; font-family: var(--font-mono); font-size: 12px; }
+
+/* Waterfall Chart */
+.waterfall { display: flex; align-items: flex-end; gap: 4px; height: 180px; padding: 10px 0; margin: 16px 0; }
+.wf-bar {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  position: relative;
+}
+.wf-bar .bar {
+  width: 100%; border-radius: 4px 4px 0 0; min-height: 4px;
+  transition: height 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.wf-bar .wf-label { font-size: 8px; color: var(--text3); text-align: center; white-space: nowrap; font-weight: 600; }
+.wf-bar .wf-value { font-size: 9px; font-family: var(--font-mono); font-weight: 700; }
+
+/* Flashcard */
+.flashcard-container { perspective: 1000px; width: 100%; height: 260px; margin: 20px 0; }
+.flashcard {
+  width: 100%; height: 100%; position: relative; cursor: pointer;
+  transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: var(--radius); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 30px; text-align: center;
+}
+.flashcard-front {
+  background: linear-gradient(135deg, var(--bg3) 0%, var(--card) 100%);
+  border: 1.5px solid var(--border);
+}
+.flashcard-back {
+  background: linear-gradient(135deg, rgba(92,255,149,0.08) 0%, var(--card) 100%);
+  border: 1.5px solid rgba(92,255,149,0.2);
+  transform: rotateY(180deg);
+}
+
+/* ROI Calculator */
+.calc-input {
+  width: 100%; padding: 12px 14px; background: var(--bg3); border: 1.5px solid var(--border);
+  border-radius: var(--radius-xs); color: var(--text); font-size: 14px;
+  font-family: var(--font-mono); outline: none; transition: border-color 0.2s;
+}
+.calc-input:focus { border-color: var(--accent); }
+.calc-label { font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 4px; display: block; }
+.calc-group { margin-bottom: 12px; }
+.calc-result {
+  background: var(--accent-dim); border: 1.5px solid rgba(92,255,149,0.2);
+  border-radius: var(--radius-sm); padding: 16px; text-align: center; margin-top: 16px;
+}
+
+/* Detail Page */
+.detail-page {
+  position: fixed; inset: 0; background: var(--bg); z-index: 90;
+  display: none; flex-direction: column; max-width: 480px; margin: 0 auto;
+}
+.detail-page.open { display: flex; }
+.detail-header {
+  display: flex; align-items: center; gap: 12px; padding: 16px;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.detail-back { 
+  width: 36px; height: 36px; border-radius: 10px; background: var(--bg3);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  border: 1px solid var(--border);
+}
+.detail-back svg { width: 18px; height: 18px; stroke: var(--text); fill: none; stroke-width: 2; }
+.detail-body { flex: 1; overflow-y: auto; padding: 20px 16px 100px; }
+
+/* Content Styles */
+.content-section { margin-bottom: 28px; }
+.content-section h3 { margin-bottom: 12px; color: var(--text); }
+.content-section h4 { margin-bottom: 8px; color: var(--text); margin-top: 16px; }
+.content-section p { font-size: 14px; line-height: 1.75; color: var(--text2); margin-bottom: 12px; }
+.content-section .highlight {
+  background: var(--accent-dim); border-left: 3px solid var(--accent);
+  padding: 14px 16px; border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  margin: 14px 0; font-size: 13px; line-height: 1.7; color: var(--text);
+}
+.content-section .formula-box {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 16px; margin: 14px 0;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.8;
+  color: var(--accent);
+}
+.content-section .example-box {
+  background: rgba(116,192,252,0.06); border: 1px solid rgba(116,192,252,0.15);
+  border-radius: var(--radius-sm); padding: 16px; margin: 14px 0;
+  font-size: 13px; line-height: 1.7;
+}
+.content-section .example-box .ex-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--ecom); margin-bottom: 8px;
+}
+.content-section .warning-box {
+  background: rgba(255,107,107,0.06); border: 1px solid rgba(255,107,107,0.15);
+  border-radius: var(--radius-sm); padding: 16px; margin: 14px 0;
+  font-size: 13px; line-height: 1.7;
+}
+.content-section .warning-box .warn-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--retail); margin-bottom: 8px;
+}
+.content-section ul, .content-section ol {
+  padding-left: 20px; margin: 10px 0; font-size: 14px; line-height: 1.75; color: var(--text2);
+}
+.content-section li { margin-bottom: 6px; }
+
+/* Session Accordion */
+.session-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+.session-header {
+  display: flex; align-items: center; gap: 12px; padding: 16px;
+  cursor: pointer; transition: background 0.2s;
+}
+.session-header:hover { background: var(--card-hover); }
+.session-num {
+  width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; font-size: 13px; font-weight: 700; font-family: var(--font-mono); flex-shrink: 0;
+}
+.session-info { flex: 1; }
+.session-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.session-meta { font-size: 11px; color: var(--text3); }
+.session-status { font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+.session-body { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
+.session-body.open { display: block; }
+
+/* Level Map */
+.level-path { position: relative; padding: 10px 0; }
+.level-node {
+  display: flex; gap: 16px; margin-bottom: 8px; position: relative;
+  padding: 16px; border-radius: var(--radius); cursor: pointer;
+  border: 1.5px solid var(--border); transition: all 0.3s;
+}
+.level-node:hover { border-color: rgba(92,255,149,0.3); }
+.level-node.locked { opacity: 0.5; cursor: not-allowed; }
+.level-node.current { border-color: var(--accent); animation: glow 3s infinite; }
+.level-icon {
+  width: 48px; height: 48px; border-radius: 14px; display: flex;
+  align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.level-connector {
+  width: 2px; height: 20px; background: var(--border); margin-left: 39px; margin-bottom: 0;
+}
+
+/* Channel Cards */
+.channel-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 14px; cursor: pointer; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.channel-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.channel-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.channel-card .ch-icon { font-size: 28px; margin-bottom: 10px; }
+.channel-card .ch-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.channel-card .ch-desc { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+.channel-retail::before { background: var(--retail); }
+.channel-distributor::before { background: var(--distributor); }
+.channel-roi::before { background: var(--roi); }
+.channel-ecom::before { background: var(--ecom); }
+.channel-meesho::before { background: var(--meesho); }
+
+/* Swipe Flashcard */
+.swipe-area { position: relative; touch-action: pan-y; }
+.swipe-hint { display: flex; justify-content: space-between; margin-top: 12px; font-size: 11px; color: var(--text3); }
+
+/* Stats Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+.stat-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 14px 10px; text-align: center;
+}
+.stat-value { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 10px; color: var(--text3); margin-top: 4px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+/* Grain overlay */
+.app::before {
+  content: ''; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* Comparison table */
+.compare-table { width: 100%; border-collapse: collapse; font-size: 11px; margin: 12px 0; }
+.compare-table th { padding: 8px 6px; background: var(--bg3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text2); text-align: center; border-bottom: 2px solid var(--border); }
+.compare-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid rgba(42,43,56,0.5); color: var(--text2); }
+.compare-table td:first-child { text-align: left; font-weight: 600; color: var(--text); }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- TAB CONTENT AREA -->
+<div class="tab-content" id="tabContent">
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+  <div style="margin-bottom:24px;">
+    <p class="label" style="margin-bottom:6px;">YOUR JOURNEY</p>
+    <h1>P&L<br><span style="color:var(--accent)">Mastery</span></h1>
+    <p style="font-size:13px;color:var(--text3);margin-top:8px;line-height:1.6;">Master Profit & Loss using the 80/20 rule. 20 hours to real-world competency.</p>
+  </div>
+
+  <!-- Overall Progress -->
+  <div class="card" style="background:linear-gradient(135deg, var(--accent-dim) 0%, var(--card) 100%); border-color:rgba(92,255,149,0.15);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span style="font-size:12px;font-weight:600;color:var(--accent);">Overall Progress</span>
+      <span class="mono" style="font-size:13px;font-weight:700;color:var(--accent);" id="homeProgressPct">0%</span>
+    </div>
+    <div class="progress-bar" style="height:10px;">
+      <div class="fill fill-green" id="homeProgressBar" style="width:0%;"></div>
+    </div>
+    <p style="font-size:11px;color:var(--text3);margin-top:8px;" id="homeProgressText">0 of 20 hours completed</p>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-value" id="statHours">0</div>
+      <div class="stat-label">Hours Done</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="statLevel">1</div>
+      <div class="stat-label">Level</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="statTopics">0</div>
+      <div class="stat-label">Topics</div>
+    </div>
+  </div>
+
+  <!-- Continue Learning -->
+  <button class="btn btn-primary btn-block" onclick="continueLearning()" style="margin:20px 0 14px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Continue Learning
+  </button>
+
+  <!-- Quick Access -->
+  <p class="label" style="margin:24px 0 12px;">QUICK ACCESS</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="card" style="cursor:pointer;text-align:center;padding:16px;" onclick="switchTab('channels')">
+      <div style="font-size:24px;margin-bottom:6px;">📊</div>
+      <div style="font-size:12px;font-weight:600;">Channel P&L</div>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center;padding:16px;" onclick="switchTab('flashcards')">
+      <div style="font-size:24px;margin-bottom:6px;">🧠</div>
+      <div style="font-size:12px;font-weight:600;">Flashcards</div>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center;padding:16px;" onclick="switchTab('study')">
+      <div style="font-size:24px;margin-bottom:6px;">📚</div>
+      <div style="font-size:12px;font-weight:600;">Study Plan</div>
+    </div>
+    <div class="card" style="cursor:pointer;text-align:center;padding:16px;" onclick="switchTab('levels')">
+      <div style="font-size:24px;margin-bottom:6px;">🏆</div>
+      <div style="font-size:12px;font-weight:600;">Levels</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== STUDY PLAN PAGE ========== -->
+<div class="page" id="page-study">
+  <p class="label" style="margin-bottom:6px;">20-HOUR PLAN</p>
+  <h2 style="margin-bottom:4px;">Study Plan</h2>
+  <p style="font-size:12px;color:var(--text3);margin-bottom:20px;">Structured daily sessions. 80/20 focused.</p>
+  
+  <!-- Study Progress -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <span style="font-size:12px;font-weight:600;color:var(--text2);">Progress</span>
+    <span class="mono" style="font-size:12px;color:var(--accent);" id="studyProgressPct">0/20 hrs</span>
+  </div>
+  <div class="progress-bar" style="margin-bottom:20px;">
+    <div class="fill fill-green" id="studyProgressBar" style="width:0%;"></div>
+  </div>
+
+  <div id="sessionsList"></div>
+</div>
+
+<!-- ========== LEVELS PAGE ========== -->
+<div class="page" id="page-levels">
+  <p class="label" style="margin-bottom:6px;">PROGRESSION</p>
+  <h2 style="margin-bottom:4px;">Mastery Levels</h2>
+  <p style="font-size:12px;color:var(--text3);margin-bottom:20px;">Complete milestones to unlock each level.</p>
+  <div class="level-path" id="levelPath"></div>
+</div>
+
+<!-- ========== CHANNELS PAGE ========== -->
+<div class="page" id="page-channels">
+  <p class="label" style="margin-bottom:6px;">DEEP DIVES</p>
+  <h2 style="margin-bottom:4px;">Channel P&L</h2>
+  <p style="font-size:12px;color:var(--text3);margin-bottom:20px;">Full breakdown for every business channel.</p>
+  <div id="channelCards"></div>
+</div>
+
+<!-- ========== FLASHCARDS PAGE ========== -->
+<div class="page" id="page-flashcards">
+  <p class="label" style="margin-bottom:6px;">REVIEW</p>
+  <h2 style="margin-bottom:4px;">Flashcards</h2>
+  <p style="font-size:12px;color:var(--text3);margin-bottom:16px;">Tap to flip. Swipe to sort.</p>
+
+  <div style="display:flex;gap:10px;margin-bottom:16px;">
+    <div class="stat-box" style="flex:1;">
+      <div class="stat-value" style="font-size:18px;" id="fcKnown">0</div>
+      <div class="stat-label">Know It</div>
+    </div>
+    <div class="stat-box" style="flex:1;">
+      <div class="stat-value" style="font-size:18px;" id="fcReview">0</div>
+      <div class="stat-label">Review</div>
+    </div>
+    <div class="stat-box" style="flex:1;">
+      <div class="stat-value" style="font-size:18px;" id="fcRemaining">0</div>
+      <div class="stat-label">Remaining</div>
+    </div>
+  </div>
+
+  <div class="swipe-area" id="flashcardArea">
+    <div class="flashcard-container">
+      <div class="flashcard" id="currentFlashcard" onclick="flipCard()">
+        <div class="flashcard-face flashcard-front">
+          <p class="label" style="margin-bottom:12px;">TERM</p>
+          <h3 id="fcFront" style="font-size:20px;"></h3>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <p class="label" style="margin-bottom:12px;color:var(--accent);">DEFINITION</p>
+          <p id="fcBack" style="font-size:14px;line-height:1.7;color:var(--text);"></p>
+        </div>
+      </div>
+    </div>
+    <div class="swipe-hint">
+      <span style="color:var(--retail);">← Review Again</span>
+      <span style="color:var(--text3);">Tap to flip</span>
+      <span style="color:var(--accent);">Know It →</span>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:16px;">
+    <button class="btn btn-outline btn-block" onclick="markCard('review')" style="border-color:var(--retail);color:var(--retail);">✗ Review</button>
+    <button class="btn btn-primary btn-block" onclick="markCard('known')">✓ Know It</button>
+  </div>
+  <button class="btn btn-outline btn-block" onclick="resetFlashcards()" style="margin-top:10px;">↻ Reset All</button>
+</div>
+
+</div><!-- end tab-content -->
+
+<!-- DETAIL OVERLAY PAGE -->
+<div class="detail-page" id="detailPage">
+  <div class="detail-header">
+    <div class="detail-back" onclick="closeDetail()">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h3 id="detailTitle" style="font-size:16px;"></h3>
+  </div>
+  <div class="detail-body" id="detailBody"></div>
+</div>
+
+<!-- SESSION DETAIL OVERLAY -->
+<div class="detail-page" id="sessionDetail">
+  <div class="detail-header">
+    <div class="detail-back" onclick="closeSessionDetail()">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <h3 id="sessionDetailTitle" style="font-size:16px;"></h3>
+  </div>
+  <div class="detail-body" id="sessionDetailBody"></div>
+</div>
+
+<!-- BOTTOM TAB BAR -->
+<div class="tab-bar">
+  <div class="tab-item active" data-tab="home" onclick="switchTab('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </div>
+  <div class="tab-item" data-tab="study" onclick="switchTab('study')">
+    <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+    <span>Study</span>
+  </div>
+  <div class="tab-item" data-tab="levels" onclick="switchTab('levels')">
+    <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+    <span>Levels</span>
+  </div>
+  <div class="tab-item" data-tab="channels" onclick="switchTab('channels')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Channels</span>
+  </div>
+  <div class="tab-item" data-tab="flashcards" onclick="switchTab('flashcards')">
+    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>
+    <span>Cards</span>
+  </div>
+</div>
+
+</div><!-- end app -->
+
+<script>
+// ======================== DATA ========================
+
+// State management
+let state = {
+  completedSessions: JSON.parse(localStorage.getItem('pnl_sessions') || '[]'),
+  currentLevel: parseInt(localStorage.getItem('pnl_level') || '1'),
+  fcKnown: JSON.parse(localStorage.getItem('pnl_fc_known') || '[]'),
+  fcReview: JSON.parse(localStorage.getItem('pnl_fc_review') || '[]'),
+  lastTab: localStorage.getItem('pnl_tab') || 'home',
+  lastSession: parseInt(localStorage.getItem('pnl_last_session') || '0'),
+};
+function saveState() {
+  localStorage.setItem('pnl_sessions', JSON.stringify(state.completedSessions));
+  localStorage.setItem('pnl_level', state.currentLevel);
+  localStorage.setItem('pnl_fc_known', JSON.stringify(state.fcKnown));
+  localStorage.setItem('pnl_fc_review', JSON.stringify(state.fcReview));
+  localStorage.setItem('pnl_tab', state.lastTab);
+  localStorage.setItem('pnl_last_session', state.lastSession);
+}
+
+// ============ STUDY PLAN DATA (20 sessions) ============
+const sessions = [
+  {
+    id: 1, title: "What is P&L? The Big Picture", duration: "1 hour",
+    concepts: ["Revenue", "Costs", "Profit", "The P&L Statement Structure"],
+    review: "flashcards",
+    content: `
+<div class="content-section">
+<h3>What is a Profit & Loss Statement?</h3>
+<p>A Profit & Loss statement — also called an Income Statement — is a financial report that shows how much money a business earned, how much it spent, and whether it made a profit or a loss over a specific period (month, quarter, or year). Think of it as a "report card" for a business.</p>
+
+<p>Imagine you run a chai stall. Every evening, you count how much money came in from selling chai (that's your <strong>Revenue</strong>), subtract the cost of tea leaves, sugar, milk, gas, and cups (those are your <strong>Costs</strong>), and whatever is left over is your <strong>Profit</strong>. If you spent more than you earned, you have a <strong>Loss</strong>. That simple exercise IS a P&L statement.</p>
+
+<div class="highlight">
+<strong>The Core Equation:</strong><br>
+Revenue − Costs = Profit (or Loss)<br><br>
+This single equation is the foundation of everything you'll learn. Every business, from a paan shop to Tata or Reliance, boils down to this.
+</div>
+
+<h4>Why Does P&L Matter?</h4>
+<p>P&L matters because it answers the most fundamental question in business: <em>"Are we making money or losing money?"</em> But beyond that simple answer, a good P&L tells you:</p>
+<ul>
+<li><strong>Where</strong> the money comes from (which products, channels, customers)</li>
+<li><strong>Where</strong> the money goes (which costs are eating your profits)</li>
+<li><strong>How efficiently</strong> the business converts sales into profit</li>
+<li><strong>What trends</strong> are improving or worsening over time</li>
+<li><strong>Where to focus</strong> to improve profitability</li>
+</ul>
+
+<h4>The Structure of a P&L — From Top to Bottom</h4>
+<p>Every P&L follows the same top-to-bottom flow. Think of it as a waterfall — money flows in at the top (Revenue), and various costs chip away at it as it flows down, until you're left with what remains at the bottom (Net Profit or Loss).</p>
+
+<table class="fin-table">
+<tr><th>Line Item</th><th class="right">Amount (₹)</th></tr>
+<tr><td><strong>Gross Revenue (Total Sales)</strong></td><td class="right">10,00,000</td></tr>
+<tr class="indent"><td>Less: Returns & Discounts</td><td class="right negative">−50,000</td></tr>
+<tr class="subtotal-row"><td><strong>Net Revenue</strong></td><td class="right">9,50,000</td></tr>
+<tr class="indent"><td>Less: Cost of Goods Sold (COGS)</td><td class="right negative">−5,70,000</td></tr>
+<tr class="subtotal-row"><td><strong>Gross Profit</strong></td><td class="right positive">3,80,000</td></tr>
+<tr class="indent"><td>Less: Operating Expenses</td><td class="right negative">−2,20,000</td></tr>
+<tr class="subtotal-row"><td><strong>Operating Profit (EBITDA)</strong></td><td class="right positive">1,60,000</td></tr>
+<tr class="indent"><td>Less: Depreciation & Amortization</td><td class="right negative">−30,000</td></tr>
+<tr class="indent"><td>Less: Interest</td><td class="right negative">−20,000</td></tr>
+<tr class="subtotal-row"><td><strong>Profit Before Tax (PBT)</strong></td><td class="right positive">1,10,000</td></tr>
+<tr class="indent"><td>Less: Tax (30%)</td><td class="right negative">−33,000</td></tr>
+<tr class="total-row"><td><strong>Net Profit (PAT)</strong></td><td class="right">77,000</td></tr>
+</table>
+
+<h4>Key Terms — Plain English</h4>
+<p><strong>Gross Revenue</strong> = Total money billed to customers before any adjustments. If you sold 1,000 packs at ₹1,000 each, gross revenue is ₹10,00,000.</p>
+<p><strong>Net Revenue</strong> = What you actually keep after removing returns (goods that came back), discounts (price reductions you gave), and allowances. This is the "real" top line.</p>
+<p><strong>COGS (Cost of Goods Sold)</strong> = The direct cost of making or buying the product you sold. For a soap company, this includes raw materials (oils, fragrance), packaging, and manufacturing labor. It does NOT include office rent or the marketing team's salary.</p>
+<p><strong>Gross Profit</strong> = Net Revenue minus COGS. This tells you how much money you make from the product itself, before paying for anything else. It's the most important number for a product business.</p>
+<p><strong>Operating Expenses (OpEx)</strong> = Costs of running the business that aren't directly tied to making the product: rent, salaries (non-factory), marketing, travel, software, logistics, legal fees, etc.</p>
+<p><strong>EBITDA</strong> = Earnings Before Interest, Tax, Depreciation, and Amortization. This is the operating profit — how much the business earns from its core operations. Investors love this number because it strips out financing and accounting decisions.</p>
+<p><strong>Net Profit (PAT)</strong> = Profit After Tax. The absolute bottom line. What's left after every single cost, including tax. This is what the business owner actually "makes."</p>
+
+<div class="example-box">
+<div class="ex-title">Real-World Example: Soulflower Rosemary Hair Oil</div>
+<p>MRP: ₹599 for a 120ml bottle<br>
+Selling price to retailer: ₹360 (40% margin to retailer)<br>
+Manufacturing cost (COGS): ₹95<br>
+Packaging & labeling: ₹35<br>
+Logistics to warehouse: ₹15<br>
+Total COGS: ₹145<br><br>
+<strong>Gross Profit per unit = ₹360 − ₹145 = ₹215 (59.7% Gross Margin)</strong><br><br>
+Now subtract operating costs allocated per unit:<br>
+Marketing: ₹40 | Salary overhead: ₹30 | Warehousing: ₹10 | Other: ₹15<br>
+Total OpEx per unit: ₹95<br><br>
+<strong>EBITDA per unit = ₹215 − ₹95 = ₹120 (33.3% EBITDA Margin)</strong></p>
+</div>
+
+<h4>The 80/20 Insight</h4>
+<div class="highlight">
+<strong>80% of P&L mastery comes from deeply understanding just 3 numbers:</strong><br><br>
+1. <strong>Gross Margin %</strong> — Are you making enough on each product?<br>
+2. <strong>EBITDA %</strong> — Is the overall business operationally profitable?<br>
+3. <strong>Net Margin %</strong> — After everything, what % of revenue is real profit?<br><br>
+If you can calculate, interpret, and improve these three margins, you're ahead of 80% of business managers.
+</div>
+</div>`
+  },
+  {
+    id: 2, title: "Revenue — Where Money Comes From", duration: "1 hour",
+    concepts: ["Gross vs Net Revenue", "Revenue Recognition", "Discounts & Returns"],
+    review: "summary",
+    content: `
+<div class="content-section">
+<h3>Understanding Revenue in Full Detail</h3>
+<p>Revenue is the total income generated by a business from selling its products or services. It's the "top line" of the P&L because it appears at the very top. But revenue isn't as simple as it sounds — there are several layers to it.</p>
+
+<h4>Gross Revenue vs. Net Revenue</h4>
+<p><strong>Gross Revenue</strong> (also called Gross Sales or Top-Line Sales) is the total amount billed before any deductions. If you shipped 5,000 units at ₹200 each, your gross revenue is ₹10,00,000. Simple.</p>
+<p><strong>Net Revenue</strong> (also called Net Sales Value or NSV) is what you actually collect after subtracting all the things that reduce your gross revenue:</p>
+
+<div class="formula-box">
+Net Revenue = Gross Revenue<br>
+&nbsp;&nbsp;− Sales Returns (goods returned by customers)<br>
+&nbsp;&nbsp;− Trade Discounts (price reductions for bulk, loyalty, etc.)<br>
+&nbsp;&nbsp;− Scheme Discounts (buy-2-get-1, seasonal offers)<br>
+&nbsp;&nbsp;− Cash Discounts (for early payment)<br>
+&nbsp;&nbsp;− Credit Notes (adjustments for damaged goods, disputes)
+</div>
+
+<p>In the Indian FMCG context, net revenue is often called <strong>NSV (Net Sales Value)</strong>. When your CFO says "Our NSV last quarter was ₹15 crore," they mean the money you actually received after all deductions.</p>
+
+<div class="example-box">
+<div class="ex-title">Example: Monthly Revenue for an FMCG Brand</div>
+<p>Gross Sales: ₹50,00,000<br>
+Less: Returns (2.5%): −₹1,25,000<br>
+Less: Trade Discount (8%): −₹4,00,000<br>
+Less: Scheme Discount (3%): −₹1,50,000<br>
+Less: Cash Discount (1%): −₹50,000<br>
+<br><strong>Net Revenue (NSV) = ₹42,75,000</strong><br>
+<strong>Revenue Leakage = ₹7,25,000 (14.5% of Gross!)</strong></p>
+</div>
+
+<div class="warning-box">
+<div class="warn-title">Common Mistake</div>
+<p>Many beginners look at gross revenue and think the business is doing great. But if you're losing 15% or more to returns and discounts, your actual revenue is much lower. Always think in terms of Net Revenue / NSV.</p>
+</div>
+
+<h4>Types of Revenue Deductions Explained</h4>
+<p><strong>Sales Returns:</strong> When a retailer or customer sends products back. This could be due to expiry, damage, wrong shipment, or simply because the product didn't sell. In FMCG, a healthy return rate is under 2%. Above 5% is a serious problem.</p>
+<p><strong>Trade Discounts:</strong> The discount built into your price structure. If your MRP is ₹100 and you sell to the distributor at ₹55, the ₹45 difference includes the distributor's margin AND the retailer's margin. The discount you give to the distributor off your price list is the trade discount.</p>
+<p><strong>Scheme Discounts:</strong> Temporary offers to push sales. "Buy 10 cases, get 1 free" or "15% extra discount on orders above ₹50,000 this month." These are tactical tools to boost volume but they directly eat into your revenue.</p>
+<p><strong>Cash Discounts:</strong> Incentive for early payment. "Pay within 7 days, get 1% off." This improves your cash flow but reduces revenue slightly.</p>
+
+<h4>Primary Sales vs. Secondary Sales</h4>
+<p>This is a crucial distinction in Indian FMCG/CPG:</p>
+<p><strong>Primary Sales</strong> = Sales from the company to the distributor. This is what appears in your P&L as revenue.</p>
+<p><strong>Secondary Sales</strong> = Sales from the distributor to the retailer. This is the "sell-through" or actual market demand.</p>
+<p><strong>Tertiary Sales</strong> = Sales from the retailer to the consumer. The actual end-consumer purchase.</p>
+
+<div class="highlight">
+<strong>Critical Insight:</strong> Your P&L shows primary sales, but your business health depends on secondary sales. If you keep pushing primary sales (stuffing the channel) but secondary sales are weak, you'll eventually face massive returns and a collapsed channel. Always track secondary sales as a leading indicator of business health.
+</div>
+
+<h4>Revenue Recognition — When Does Revenue Count?</h4>
+<p>Revenue is recognized (counted in your P&L) when the product is delivered to the customer and the risk of ownership has transferred. In practice:</p>
+<ul>
+<li>For offline: When the distributor/retailer receives the goods and accepts delivery</li>
+<li>For eCommerce: When the order is delivered to the end customer (not when placed)</li>
+<li>For marketplace: When the return window closes (Amazon counts it after 7-14 days)</li>
+</ul>
+<p>This is why eCommerce revenue is "delayed" — you can't count an order as revenue until it's actually delivered and the return window has passed.</p>
+</div>`
+  },
+  {
+    id: 3, title: "COGS — The Cost of Making Things", duration: "1 hour",
+    concepts: ["Raw Materials", "Manufacturing", "Landed Cost", "Variable vs Fixed COGS"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>COGS — Cost of Goods Sold</h3>
+<p>COGS is the direct cost of producing or purchasing the goods you sell. It's the single biggest cost in most product businesses, typically 40-70% of revenue. Understanding and controlling COGS is the fastest path to improving profitability.</p>
+
+<h4>What Goes Into COGS?</h4>
+<p>COGS includes everything directly required to create the product:</p>
+<ul>
+<li><strong>Raw Materials:</strong> The physical inputs. For a beauty brand: oils, butters, active ingredients, fragrances, preservatives.</li>
+<li><strong>Packaging Materials:</strong> Bottles, caps, labels, cartons, shrink wraps, shipping boxes.</li>
+<li><strong>Manufacturing Labor:</strong> Wages of factory workers directly involved in making the product (NOT office staff).</li>
+<li><strong>Manufacturing Overheads:</strong> Factory rent, electricity, machinery maintenance, quality testing. These are "fixed" parts of COGS.</li>
+<li><strong>Inward Freight:</strong> Cost of transporting raw materials to the factory.</li>
+</ul>
+
+<div class="formula-box">
+COGS = Opening Stock<br>
+&nbsp;&nbsp;+ Purchases (Raw Material + Packaging)<br>
+&nbsp;&nbsp;+ Direct Labor<br>
+&nbsp;&nbsp;+ Manufacturing Overheads<br>
+&nbsp;&nbsp;− Closing Stock
+</div>
+
+<h4>Landed Cost — The Full Picture</h4>
+<p>"Landed cost" means the total cost of getting a finished product to your warehouse, ready to sell. It includes COGS plus any additional costs to bring the product to a sellable state:</p>
+
+<div class="formula-box">
+Landed Cost = COGS per unit<br>
+&nbsp;&nbsp;+ Inward Freight (factory to warehouse)<br>
+&nbsp;&nbsp;+ Customs / Import Duties (if imported)<br>
+&nbsp;&nbsp;+ Quality Testing / Certification<br>
+&nbsp;&nbsp;+ Any processing done after manufacturing
+</div>
+
+<div class="example-box">
+<div class="ex-title">Example: COGS for a 100ml Face Cream</div>
+<p>Active ingredients (aloe, hyaluronic acid): ₹22<br>
+Base cream & emulsifiers: ₹12<br>
+Fragrance: ₹3<br>
+Preservatives: ₹2<br>
+<strong>Total Raw Material: ₹39</strong><br><br>
+Tube: ₹8 | Cap: ₹2 | Carton box: ₹4 | Label: ₹2 | Outer shipping box (per unit share): ₹3<br>
+<strong>Total Packaging: ₹19</strong><br><br>
+Manufacturing labor (per unit): ₹6<br>
+Factory overhead (per unit): ₹8<br>
+Quality testing (per unit): ₹2<br>
+<strong>Total Manufacturing: ₹16</strong><br><br>
+<strong>Total COGS = ₹39 + ₹19 + ₹16 = ₹74</strong><br><br>
+If this cream has an MRP of ₹499 and selling price to distributor of ₹275:<br>
+<strong>Gross Margin = (₹275 − ₹74) / ₹275 = 73.1%</strong></p>
+</div>
+
+<h4>Variable COGS vs. Fixed COGS</h4>
+<p><strong>Variable COGS</strong> changes with the number of units produced: raw materials, packaging, per-unit labor. If you make 10,000 units instead of 5,000, variable COGS doubles.</p>
+<p><strong>Fixed COGS</strong> stays roughly the same regardless of volume: factory rent, machinery depreciation, permanent factory staff salaries. These get spread across all units produced.</p>
+
+<div class="highlight">
+<strong>Key Insight — Economies of Scale:</strong> As you produce more units, the fixed COGS per unit drops. This is why larger companies have lower COGS percentages — they spread fixed costs over millions of units. A brand making 1,00,000 units/month has a dramatically lower per-unit cost than one making 5,000 units/month.
+</div>
+</div>`
+  },
+  {
+    id: 4, title: "Gross Margin — The First Critical Number", duration: "1 hour",
+    concepts: ["Gross Profit", "Gross Margin %", "Margin by Product", "Margin Mix"],
+    review: "flashcards",
+    content: `
+<div class="content-section">
+<h3>Gross Margin — Your Product's Core Profitability</h3>
+<p>Gross Margin is the percentage of revenue left after paying for the product itself. It tells you: "For every ₹100 of revenue, how many rupees are left before operating costs?" This is the most important number in a product business.</p>
+
+<div class="formula-box">
+Gross Profit = Net Revenue − COGS<br><br>
+Gross Margin % = (Gross Profit / Net Revenue) × 100
+</div>
+
+<h4>What's a Good Gross Margin?</h4>
+<table class="fin-table">
+<tr><th>Industry</th><th class="right">Typical GM%</th></tr>
+<tr><td>Premium Beauty / Personal Care</td><td class="right positive">65–80%</td></tr>
+<tr><td>FMCG (packaged foods)</td><td class="right">35–55%</td></tr>
+<tr><td>Apparel / Fashion</td><td class="right">50–70%</td></tr>
+<tr><td>Electronics</td><td class="right">15–30%</td></tr>
+<tr><td>Grocery / Staples</td><td class="right negative">10–20%</td></tr>
+<tr><td>Pharmaceuticals</td><td class="right positive">60–85%</td></tr>
+</table>
+
+<p>If your gross margin is below your industry average, either your COGS is too high (inefficient manufacturing, expensive raw materials) or your pricing is too low (too many discounts, wrong positioning).</p>
+
+<h4>Margin Mix — Why It Matters Enormously</h4>
+<p>Most companies sell multiple products with different margins. Your overall gross margin depends on the "mix" — what proportion of sales comes from high-margin vs. low-margin products.</p>
+
+<div class="example-box">
+<div class="ex-title">Example: Product Mix Impact</div>
+<p><strong>Product A — Premium Hair Oil:</strong> Revenue ₹5L, GM 72% → Gross Profit ₹3.6L<br>
+<strong>Product B — Budget Shampoo:</strong> Revenue ₹8L, GM 45% → Gross Profit ₹3.6L<br>
+<strong>Product C — Hair Mask:</strong> Revenue ₹2L, GM 68% → Gross Profit ₹1.36L<br><br>
+<strong>Total Revenue: ₹15L | Total Gross Profit: ₹8.56L</strong><br>
+<strong>Blended Gross Margin: 57.1%</strong><br><br>
+Now imagine Product B grows to ₹12L (more budget shampoo sold):<br>
+Total Revenue: ₹19L | Total GP: ₹10.16L<br>
+<strong>Blended GM drops to 53.5%</strong> — Revenue went UP but margin went DOWN.</p>
+</div>
+
+<div class="highlight">
+<strong>80/20 Takeaway:</strong> Don't just track overall gross margin. Track it by product, by channel, and by customer segment. A company can grow revenue 20% but see profit drop if the growth comes from low-margin products. This is called "margin dilution" and it kills companies slowly.
+</div>
+</div>`
+  },
+  {
+    id: 5, title: "Operating Expenses — Running the Business", duration: "1 hour",
+    concepts: ["Fixed vs Variable Costs", "SG&A", "Operating Leverage"],
+    review: "summary",
+    content: `
+<div class="content-section">
+<h3>Operating Expenses (OpEx)</h3>
+<p>Operating expenses are all the costs of running a business that are NOT directly tied to making the product. After you've made the product (COGS), these are the costs of selling it, distributing it, managing the company, and keeping the lights on.</p>
+
+<h4>Major Categories of Operating Expenses</h4>
+
+<p><strong>1. Selling & Distribution Expenses</strong></p>
+<ul>
+<li>Sales team salaries & incentives</li>
+<li>Outward freight / logistics (warehouse to distributor/customer)</li>
+<li>Trade marketing (in-store displays, retailer schemes)</li>
+<li>Digital marketing (Google Ads, Meta Ads, influencer costs)</li>
+<li>Marketplace commissions (Amazon, Flipkart fees)</li>
+<li>Travel & conveyance for sales team</li>
+</ul>
+
+<p><strong>2. Administrative / General Expenses</strong></p>
+<ul>
+<li>Office rent & utilities</li>
+<li>Management salaries</li>
+<li>Legal & compliance costs</li>
+<li>IT & software subscriptions</li>
+<li>Insurance</li>
+<li>Accounting & audit fees</li>
+</ul>
+
+<p><strong>3. Marketing Expenses</strong></p>
+<ul>
+<li>Brand advertising (TV, digital, print)</li>
+<li>Content creation & social media</li>
+<li>PR & events</li>
+<li>Product sampling</li>
+</ul>
+
+<h4>Fixed vs. Variable Operating Costs</h4>
+<p><strong>Fixed costs</strong> don't change with sales volume: office rent (₹2L/month whether you sell 100 or 10,000 units), base salaries, software subscriptions.</p>
+<p><strong>Variable costs</strong> scale with sales: shipping costs (more units = more shipping), sales commissions (% of sales), marketplace fees (% of revenue).</p>
+<p><strong>Semi-variable costs</strong> have a fixed base plus a variable component: warehouse rent (fixed base, but you need more space as volume grows), electricity (base charge + usage-based).</p>
+
+<h4>Operating Leverage — The Magic of Fixed Costs</h4>
+<div class="highlight">
+<strong>Operating leverage</strong> means that once you cover your fixed costs, additional revenue drops almost entirely to profit. Example: Your fixed costs are ₹10L/month. Variable costs are 20% of revenue. If you sell ₹15L, your profit is ₹15L − ₹10L − ₹3L = ₹2L. But if you sell ₹20L, your profit jumps to ₹20L − ₹10L − ₹4L = ₹6L. Revenue grew 33% but profit TRIPLED. That's operating leverage.
+</div>
+</div>`
+  },
+  {
+    id: 6, title: "EBITDA & Operating Profit", duration: "1 hour",
+    concepts: ["EBITDA Calculation", "EBITDA Margin", "Why Investors Love EBITDA"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>EBITDA — The Operating Profit Benchmark</h3>
+<p>EBITDA stands for <strong>Earnings Before Interest, Tax, Depreciation, and Amortization</strong>. It measures the profit from core business operations, ignoring financing decisions (interest), tax structures, and accounting treatments (depreciation).</p>
+
+<div class="formula-box">
+EBITDA = Net Revenue − COGS − Operating Expenses<br><br>
+OR<br><br>
+EBITDA = Gross Profit − Operating Expenses<br><br>
+EBITDA Margin % = (EBITDA / Net Revenue) × 100
+</div>
+
+<h4>Why EBITDA Matters So Much</h4>
+<p>EBITDA is the single most-used metric when comparing businesses, valuing companies, or assessing operational performance. Here's why:</p>
+<ul>
+<li><strong>Strips out noise:</strong> Different companies have different tax structures, debt levels, and depreciation policies. EBITDA removes all of that so you can compare apples to apples.</li>
+<li><strong>Shows cash generation:</strong> EBITDA roughly approximates cash generated from operations (not exactly, but close enough for quick analysis).</li>
+<li><strong>Valuation metric:</strong> Companies are often valued as a multiple of EBITDA. "That company is valued at 15x EBITDA" means its total value is 15 times its annual EBITDA.</li>
+</ul>
+
+<h4>EBITDA Benchmarks by Sector (India)</h4>
+<table class="fin-table">
+<tr><th>Business Type</th><th class="right">EBITDA Margin</th></tr>
+<tr><td>D2C Beauty Brand (early stage)</td><td class="right negative">−5% to 5%</td></tr>
+<tr><td>D2C Beauty Brand (scaled)</td><td class="right positive">15–25%</td></tr>
+<tr><td>Traditional FMCG (Marico, Dabur)</td><td class="right positive">20–28%</td></tr>
+<tr><td>eCommerce Marketplace (Flipkart)</td><td class="right negative">−10% to 0%</td></tr>
+<tr><td>IT Services (TCS, Infosys)</td><td class="right positive">25–30%</td></tr>
+<tr><td>Retail Chain (DMart, Reliance Retail)</td><td class="right">8–12%</td></tr>
+</table>
+
+<div class="example-box">
+<div class="ex-title">Example: Calculating EBITDA</div>
+<p>Net Revenue: ₹1,00,00,000 (₹1 Cr)<br>
+COGS: ₹38,00,000<br>
+Gross Profit: ₹62,00,000 (62% GM)<br><br>
+Operating Expenses:<br>
+Sales & Distribution: ₹18,00,000<br>
+Marketing: ₹12,00,000<br>
+Admin & General: ₹8,00,000<br>
+Total OpEx: ₹38,00,000<br><br>
+<strong>EBITDA = ₹62L − ₹38L = ₹24,00,000</strong><br>
+<strong>EBITDA Margin = 24%</strong></p>
+</div>
+</div>`
+  },
+  {
+    id: 7, title: "Net Profit — The Bottom Line", duration: "1 hour",
+    concepts: ["Depreciation", "Interest", "Tax", "PAT"],
+    review: "flashcards",
+    content: `
+<div class="content-section">
+<h3>From EBITDA to Net Profit</h3>
+<p>EBITDA tells you how well the business operates. But to know what the owner actually earns, you need to go further down the P&L and subtract three more items: Depreciation & Amortization, Interest, and Tax.</p>
+
+<h4>Depreciation & Amortization (D&A)</h4>
+<p><strong>Depreciation</strong> is the gradual reduction in the value of physical assets (machines, vehicles, computers, furniture) over their useful life. If you buy a packaging machine for ₹10,00,000 and it lasts 10 years, you "expense" ₹1,00,000 per year as depreciation — even though you paid the full amount upfront.</p>
+<p><strong>Amortization</strong> is the same concept for non-physical (intangible) assets: software licenses, patents, brand trademarks, goodwill from acquisitions.</p>
+
+<div class="formula-box">
+EBIT = EBITDA − Depreciation & Amortization<br><br>
+PBT (Profit Before Tax) = EBIT − Interest Expenses<br><br>
+PAT (Profit After Tax / Net Profit) = PBT − Tax
+</div>
+
+<div class="example-box">
+<div class="ex-title">Full P&L Walkthrough</div>
+<table class="fin-table">
+<tr><th>Line Item</th><th class="right">₹ Lakhs</th><th class="right">% of Rev</th></tr>
+<tr><td>Net Revenue</td><td class="right">100.0</td><td class="right">100%</td></tr>
+<tr class="indent"><td>COGS</td><td class="right negative">−38.0</td><td class="right">38%</td></tr>
+<tr class="subtotal-row"><td>Gross Profit</td><td class="right positive">62.0</td><td class="right positive">62%</td></tr>
+<tr class="indent"><td>Operating Expenses</td><td class="right negative">−38.0</td><td class="right">38%</td></tr>
+<tr class="subtotal-row"><td>EBITDA</td><td class="right positive">24.0</td><td class="right positive">24%</td></tr>
+<tr class="indent"><td>Depreciation</td><td class="right negative">−3.0</td><td class="right">3%</td></tr>
+<tr class="subtotal-row"><td>EBIT</td><td class="right positive">21.0</td><td class="right positive">21%</td></tr>
+<tr class="indent"><td>Interest</td><td class="right negative">−2.5</td><td class="right">2.5%</td></tr>
+<tr class="subtotal-row"><td>PBT</td><td class="right positive">18.5</td><td class="right positive">18.5%</td></tr>
+<tr class="indent"><td>Tax (25%)</td><td class="right negative">−4.6</td><td class="right">4.6%</td></tr>
+<tr class="total-row"><td>Net Profit (PAT)</td><td class="right">13.9</td><td class="right">13.9%</td></tr>
+</table>
+</div>
+</div>`
+  },
+  {
+    id: 8, title: "Retail P&L Deep Dive — Part 1", duration: "1 hour",
+    concepts: ["Store-Level P&L", "MRP to Net Revenue", "Shrinkage", "Staff Costs"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>Retail P&L — How Physical Stores Make Money</h3>
+<p>Retail P&L is the P&L for a physical store — a chemist shop, a supermarket, a department store like Shoppers Stop, or a pharmacy like Apollo. Understanding retail P&L helps you understand how your trade partners think and negotiate.</p>
+
+<h4>The Retail Price Waterfall</h4>
+<p>Every product flows through a price waterfall from MRP down to the retailer's actual profit:</p>
+
+<div class="formula-box">
+MRP (Maximum Retail Price)<br>
+&nbsp;&nbsp;− Consumer Discount (if selling below MRP)<br>
+= Selling Price to Consumer<br><br>
+Retailer's Purchase Price (from distributor)<br>
+= MRP − Retailer Margin (typically 20-35%)<br><br>
+Retailer Gross Profit = Selling Price − Purchase Price
+</div>
+
+<h4>Store-Level P&L — What a Retailer Actually Sees</h4>
+<table class="fin-table">
+<tr><th>Line Item</th><th class="right">₹/Month</th></tr>
+<tr><td>Gross Sales (at MRP)</td><td class="right">8,50,000</td></tr>
+<tr class="indent"><td>Consumer Discounts</td><td class="right negative">−42,500</td></tr>
+<tr class="subtotal-row"><td>Net Sales</td><td class="right">8,07,500</td></tr>
+<tr class="indent"><td>Cost of Goods (Purchase Price)</td><td class="right negative">−5,63,000</td></tr>
+<tr class="subtotal-row"><td>Gross Margin</td><td class="right positive">2,44,500</td></tr>
+<tr class="indent"><td>Staff Salary (2 people)</td><td class="right negative">−40,000</td></tr>
+<tr class="indent"><td>Rent</td><td class="right negative">−60,000</td></tr>
+<tr class="indent"><td>Electricity & Utilities</td><td class="right negative">−12,000</td></tr>
+<tr class="indent"><td>Shrinkage & Damage (1.5%)</td><td class="right negative">−12,100</td></tr>
+<tr class="indent"><td>POS/Software/Misc</td><td class="right negative">−5,000</td></tr>
+<tr class="total-row"><td>Store Net Profit</td><td class="right">1,15,400</td></tr>
+</table>
+
+<p><strong>Shrinkage</strong> is a major silent killer in retail. It includes: theft (customer or employee), damage, expiry, and miscounts. In Indian modern trade, shrinkage runs 1.5–3% of sales. In general trade (kirana stores), it can be higher because there's no inventory management system.</p>
+
+<div class="highlight">
+<strong>Why This Matters to You (as a Brand):</strong> Understanding the retailer's P&L helps you negotiate better. If a retailer's rent is ₹60K/month and your brand contributes ₹5L of their ₹8.5L monthly sales, you are CRITICAL to their business. Use that leverage. Conversely, if you demand too many discounts and destroy their margin on your products, they'll push a competitor instead.
+</div>
+</div>`
+  },
+  {
+    id: 9, title: "Retail P&L Deep Dive — Part 2", duration: "1 hour",
+    concepts: ["Modern Trade vs General Trade", "Margin Structures", "Trade Schemes"],
+    review: "flashcards",
+    content: `
+<div class="content-section">
+<h3>Modern Trade vs. General Trade P&L</h3>
+
+<h4>Modern Trade (MT)</h4>
+<p>Modern Trade includes organized retail chains: Big Bazaar, DMart, Reliance Fresh, Spencer's, Shoppers Stop, Croma, Apollo Pharmacy chains. These have:</p>
+<ul>
+<li>Centralized buying (one purchase order for 500+ stores)</li>
+<li>Higher margin demands (25-40% depending on category)</li>
+<li>Listing fees (₹50K–₹5L per SKU to get on the shelf)</li>
+<li>Planogram compliance (they decide where your product sits)</li>
+<li>Promotional contributions (you fund their discount schemes)</li>
+<li>Long payment cycles (45-90 days)</li>
+</ul>
+
+<h4>General Trade (GT)</h4>
+<p>General Trade is the unorganized retail network: kirana shops, standalone chemists, pan-beedi shops, local grocers. India has over 12 million such outlets. They operate on:</p>
+<ul>
+<li>Distributor-served model (salesman visits, takes order, delivers)</li>
+<li>Lower margins (15-20% typically)</li>
+<li>Cash or short credit (7-15 days)</li>
+<li>No listing fees</li>
+<li>Relationship-driven purchasing decisions</li>
+<li>Very high reach but low per-store volume</li>
+</ul>
+
+<h4>Comparison: Selling ₹10L of Product</h4>
+<table class="compare-table">
+<tr><th style="text-align:left">Metric</th><th>Modern Trade</th><th>General Trade</th></tr>
+<tr><td>Gross Revenue</td><td>₹10,00,000</td><td>₹10,00,000</td></tr>
+<tr><td>Trade Margin</td><td>30% (₹3L)</td><td>18% (₹1.8L)</td></tr>
+<tr><td>Scheme/Promo</td><td>5% (₹0.5L)</td><td>2% (₹0.2L)</td></tr>
+<tr><td>Listing Fee</td><td>₹1,00,000</td><td>₹0</td></tr>
+<tr><td>Payment Terms</td><td>60 days</td><td>15 days</td></tr>
+<tr><td>Net Realization</td><td>₹5,50,000</td><td>₹8,00,000</td></tr>
+<tr><td>Working Capital Need</td><td>High</td><td>Low</td></tr>
+</table>
+
+<div class="highlight">
+<strong>The Trade-Off:</strong> Modern Trade gives you visibility, brand building, and large volumes from single accounts. General Trade gives you better margins and faster cash collection but requires a massive distribution network. Most successful FMCG companies in India optimize BOTH channels.
+</div>
+</div>`
+  },
+  {
+    id: 10, title: "Distributor P&L — How Your Partners Make Money", duration: "1.5 hours",
+    concepts: ["Distributor Margin", "Landing Cost", "Distributor Operating Costs", "Credit Management"],
+    review: "summary",
+    content: `
+<div class="content-section">
+<h3>Distributor P&L — Complete Breakdown</h3>
+<p>Your distributor is your most important business partner in offline channels. Understanding their P&L is essential because: (a) a distributor who doesn't make money won't remain your distributor, and (b) knowing their economics helps you design better trade terms and schemes.</p>
+
+<h4>How a Distributor Makes Money</h4>
+<p>A distributor buys products from the company at a discounted price and sells to retailers at a higher price. The difference is their "margin." But the actual economics are much more complex than that:</p>
+
+<h4>Distributor Income Lines</h4>
+<ul>
+<li><strong>Basic Margin:</strong> The difference between purchase price and selling price. Typically 6-12% depending on the category. FMCG is usually 6-8%, premium personal care can be 10-12%.</li>
+<li><strong>Scheme Income:</strong> Extra discounts from the company for hitting targets. "Sell 500 cases this month, get 3% extra." This can add 1-4% to effective margin.</li>
+<li><strong>Cash Discount:</strong> 1-2% discount for paying the company within agreed terms.</li>
+<li><strong>Display/Visibility Income:</strong> Some companies pay distributors for ensuring product visibility at retail. ₹5K-₹20K per month.</li>
+</ul>
+
+<h4>Distributor Cost Lines</h4>
+<ul>
+<li><strong>Salesman Salary:</strong> Distributors employ salesmen who visit retailers daily. Typical cost: ₹15K-₹25K per salesman per month + incentives. A distributor may need 3-10 salesmen depending on area coverage.</li>
+<li><strong>Delivery Vehicle Cost:</strong> Tempo, auto-rickshaw, or mini-truck for delivery. ₹15K-₹40K/month (fuel, driver, maintenance, EMI).</li>
+<li><strong>Warehouse Rent:</strong> Space to store inventory. ₹10K-₹50K/month depending on city and size.</li>
+<li><strong>Damage & Expiry:</strong> Products that get damaged in storage or expire before selling. 0.5-2% of purchase value.</li>
+<li><strong>Interest on Working Capital:</strong> The distributor has money locked in stock and unpaid retailer bills. Interest on this capital (from bank loan or opportunity cost) is typically 12-18% per annum.</li>
+<li><strong>Electricity, Loading/Unloading, Miscellaneous:</strong> ₹5K-₹15K/month.</li>
+</ul>
+
+<h4>Complete Distributor P&L Example</h4>
+<table class="fin-table">
+<tr><th>Line Item</th><th class="right">Monthly (₹)</th></tr>
+<tr><td>Sales to Retailers (Secondary Sales)</td><td class="right">15,00,000</td></tr>
+<tr class="indent"><td>Purchase from Company</td><td class="right negative">−13,80,000</td></tr>
+<tr class="subtotal-row"><td>Basic Margin (8%)</td><td class="right positive">1,20,000</td></tr>
+<tr class="indent"><td>+ Scheme Income (2.5%)</td><td class="right positive">+37,500</td></tr>
+<tr class="indent"><td>+ Cash Discount (1%)</td><td class="right positive">+15,000</td></tr>
+<tr class="subtotal-row"><td>Total Gross Income</td><td class="right positive">1,72,500</td></tr>
+<tr class="indent"><td>Salesmen (4 × ₹20K)</td><td class="right negative">−80,000</td></tr>
+<tr class="indent"><td>Delivery Vehicle</td><td class="right negative">−25,000</td></tr>
+<tr class="indent"><td>Warehouse Rent</td><td class="right negative">−20,000</td></tr>
+<tr class="indent"><td>Damage & Expiry (1%)</td><td class="right negative">−15,000</td></tr>
+<tr class="indent"><td>Interest on WC (15% p.a.)</td><td class="right negative">−12,500</td></tr>
+<tr class="indent"><td>Electricity & Misc</td><td class="right negative">−8,000</td></tr>
+<tr class="total-row"><td>Net Profit</td><td class="right">12,000</td></tr>
+</table>
+
+<div class="warning-box">
+<div class="warn-title">Reality Check</div>
+<p>This distributor invests approximately ₹10-12L (stock + debtors + infrastructure) and makes ₹12,000/month — about 1% return on investment per month or 12% annually. That's barely above the bank FD rate. This is why distributor retention is such a challenge in Indian FMCG. If your schemes dry up or returns increase, the distributor quickly becomes unprofitable and switches to a competitor brand.</p>
+</div>
+</div>`
+  },
+  {
+    id: 11, title: "Distributor ROI — The Complete Deep Dive", duration: "1.5 hours",
+    concepts: ["ROI Formula", "Investment Components", "Income vs Cost Lines", "ROI Optimization"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>Distributor ROI — Full Deep Dive</h3>
+<p>Distributor ROI (Return on Investment) is the single most important metric for managing your distribution network. It answers: "Is my distributor making enough money relative to what they've invested?" If the answer is no, they'll leave — and you'll lose that market.</p>
+
+<h4>The ROI Formula</h4>
+<div class="formula-box">
+ROI (Annualized %) = (Monthly Net Profit / Total Investment) × 12 × 100<br><br>
+OR More Precisely:<br><br>
+ROI = (Net Profit / Average Capital Employed) × (12 / Average Stock Holding Period in Months) × 100
+</div>
+
+<h4>Every Component of Investment</h4>
+<p>The distributor's "investment" is the total capital locked in your business at any point in time:</p>
+<ul>
+<li><strong>Stock Value (Inventory):</strong> The value of products sitting in the distributor's warehouse. If the distributor holds 15 days of stock and monthly purchases are ₹13.8L, stock value = ₹6.9L.</li>
+<li><strong>Debtors (Receivables):</strong> Money owed by retailers who bought on credit. If average credit period is 10 days and daily sales are ₹50K, debtors = ₹5L.</li>
+<li><strong>Cash in Transit:</strong> Cheques deposited but not yet cleared, payments in process. Typically 2-3 days of sales = ₹1-1.5L.</li>
+<li><strong>Infrastructure Investment:</strong> Vehicle, warehouse deposit, computer/software, weighing scale, etc. One-time but depreciates over time.</li>
+</ul>
+
+<div class="formula-box">
+Total Capital Employed = Stock Value + Debtors + Cash in Transit<br>
+= ₹6,90,000 + ₹5,00,000 + ₹1,00,000<br>
+= ₹12,90,000
+</div>
+
+<h4>Complete ROI Calculation — Worked Example</h4>
+<table class="fin-table">
+<tr><th colspan="2">INCOME SIDE</th></tr>
+<tr><td>Monthly Secondary Sales</td><td class="right">₹15,00,000</td></tr>
+<tr><td>Basic Margin (8%)</td><td class="right positive">₹1,20,000</td></tr>
+<tr><td>Scheme Income (2.5%)</td><td class="right positive">₹37,500</td></tr>
+<tr><td>Cash Discount (1%)</td><td class="right positive">₹15,000</td></tr>
+<tr class="subtotal-row"><td><strong>Total Monthly Income</strong></td><td class="right positive">₹1,72,500</td></tr>
+<tr><th colspan="2">COST SIDE</th></tr>
+<tr><td>Salesmen (4 × ₹20K)</td><td class="right negative">₹80,000</td></tr>
+<tr><td>Delivery Vehicle</td><td class="right negative">₹25,000</td></tr>
+<tr><td>Warehouse Rent</td><td class="right negative">₹20,000</td></tr>
+<tr><td>Damage & Expiry (1%)</td><td class="right negative">₹15,000</td></tr>
+<tr><td>Interest on WC @ 15% p.a.</td><td class="right negative">₹16,125</td></tr>
+<tr><td>Electricity & Misc</td><td class="right negative">₹8,000</td></tr>
+<tr class="subtotal-row"><td><strong>Total Monthly Costs</strong></td><td class="right negative">₹1,64,125</td></tr>
+<tr class="total-row"><td><strong>Monthly Net Profit</strong></td><td class="right">₹8,375</td></tr>
+</table>
+
+<div class="formula-box">
+Annualized ROI = (₹8,375 / ₹12,90,000) × 12 × 100<br>
+= 0.649% × 12<br>
+= <strong>7.8% per annum</strong>
+</div>
+
+<h4>What's a Healthy ROI?</h4>
+<table class="fin-table">
+<tr><th>ROI Range</th><th>Assessment</th></tr>
+<tr><td class="negative">&lt; 12%</td><td>Danger zone — distributor will leave. Below FD returns.</td></tr>
+<tr><td>12–18%</td><td>Survivable but not attractive. Distributor stays out of inertia.</td></tr>
+<tr><td class="positive">18–30%</td><td>Healthy. Distributor is engaged and motivated.</td></tr>
+<tr><td class="positive">&gt; 30%</td><td>Excellent. Distributor will fight to keep your brand.</td></tr>
+</table>
+
+<h4>How Companies Use ROI</h4>
+<p>Smart companies calculate distributor ROI quarterly and use it to:</p>
+<ul>
+<li><strong>Design schemes</strong> that boost ROI during weak months</li>
+<li><strong>Identify at-risk distributors</strong> whose ROI has fallen below 15%</li>
+<li><strong>Right-size territories</strong> — if ROI is too low, the territory might be too small; if too high, you might need to split it</li>
+<li><strong>Negotiate credit periods</strong> — reducing retailer credit from 15 days to 7 days can dramatically improve ROI by reducing locked capital</li>
+<li><strong>Replace underperforming distributors</strong> — if ROI is poor despite good company terms, the distributor may be poorly managed</li>
+</ul>
+
+<div class="highlight">
+<strong>ROI Improvement Levers:</strong><br>
+1. <strong>Increase throughput</strong> (more sales through same capital)<br>
+2. <strong>Reduce stock holding</strong> (faster rotation = less capital locked)<br>
+3. <strong>Tighten retailer credit</strong> (lower debtors)<br>
+4. <strong>Reduce damage/expiry</strong> (FEFO management)<br>
+5. <strong>Optimize salesmen productivity</strong> (more outlets per salesman)
+</div>
+</div>`
+  },
+  {
+    id: 12, title: "eCommerce P&L — Part 1: Structure", duration: "1.5 hours",
+    concepts: ["Marketplace Economics", "Commission", "Fulfillment Costs", "Contribution Margin"],
+    review: "flashcards",
+    content: `
+<div class="content-section">
+<h3>eCommerce P&L — How Online Sales Really Work</h3>
+<p>eCommerce P&L is fundamentally different from offline P&L. In offline, you sell to a distributor and your costs are relatively simple. In eCommerce, you sell directly to the consumer through a platform, and there are 8-12 different cost headers that eat into your revenue. Many brands discover they're actually LOSING money on every online order after accounting for all costs.</p>
+
+<h4>The eCommerce Revenue Waterfall</h4>
+<div class="formula-box">
+MRP (Listed Price)<br>
+&nbsp;&nbsp;− Platform Discount (if selling below MRP)<br>
+= Selling Price (SP)<br>
+&nbsp;&nbsp;− Platform Commission (% of SP)<br>
+&nbsp;&nbsp;− Payment Gateway Fee<br>
+&nbsp;&nbsp;− Logistics (Forward Shipping)<br>
+&nbsp;&nbsp;− Packaging Cost<br>
+= Net Revenue per Order<br>
+&nbsp;&nbsp;− COGS<br>
+= Gross Margin per Order<br>
+&nbsp;&nbsp;− Returns & Reverse Logistics<br>
+&nbsp;&nbsp;− Advertising (ACoS)<br>
+&nbsp;&nbsp;− FBA/Storage Fees (if applicable)<br>
+= <strong>Contribution Margin per Order</strong>
+</div>
+
+<h4>Every Cost Header Explained</h4>
+
+<p><strong>1. Platform Commission:</strong> The marketplace charges you a percentage for every sale. Amazon India charges 5-15% depending on category (beauty is ~8-10%). Flipkart is similar. Nykaa charges 25-40% for beauty (they position as premium).</p>
+
+<p><strong>2. Payment Gateway Fee:</strong> Every online payment (UPI, card, wallet) costs 1-2% in processing fees. On COD orders, collection charges are higher (₹30-60 per order).</p>
+
+<p><strong>3. Forward Shipping (Last-Mile Delivery):</strong> Getting the product from warehouse to customer's door. Varies by weight and distance: ₹40-120 per order for standard delivery. Heavy or bulky items cost more.</p>
+
+<p><strong>4. Packaging Cost:</strong> Online orders need extra protection — bubble wrap, corrugated box, tape, invoice print. ₹15-40 per order depending on product size.</p>
+
+<p><strong>5. Returns & Reverse Logistics:</strong> This is the KILLER of eCommerce profitability. In fashion, return rates can be 25-40%. In beauty, it's 5-15%. Every return costs you: reverse shipping (₹40-80), product often can't be resold (opened/used), refund processing, and warehouse handling. The cost of a single return can wipe out the profit from 2-3 successful orders.</p>
+
+<p><strong>6. Advertising (ACoS / RoAS):</strong> On Amazon/Flipkart, you must pay for visibility. ACoS (Advertising Cost of Sales) = Ad Spend / Ad Revenue. A 20% ACoS means you spend ₹20 in ads for every ₹100 in ad-attributed sales. Healthy ACoS for beauty: 10-18%. RoAS (Return on Ad Spend) is the inverse: Revenue / Ad Spend. A 5x RoAS means ₹5 revenue per ₹1 of ad spend.</p>
+
+<p><strong>7. FBA / Storage Fees:</strong> If you use Fulfilled by Amazon (FBA), they charge for warehousing: ₹15-45 per cubic foot per month. Long-term storage (>6 months) attracts heavy penalties.</p>
+
+<h4>eCommerce P&L — Worked Example (Per Order)</h4>
+<table class="fin-table">
+<tr><th>Line Item</th><th class="right">₹</th><th class="right">%</th></tr>
+<tr><td>MRP</td><td class="right">599</td><td class="right"></td></tr>
+<tr class="indent"><td>Platform Discount (10%)</td><td class="right negative">−60</td><td class="right"></td></tr>
+<tr class="subtotal-row"><td>Selling Price (SP)</td><td class="right">539</td><td class="right">100%</td></tr>
+<tr class="indent"><td>Platform Commission (10%)</td><td class="right negative">−54</td><td class="right">10.0%</td></tr>
+<tr class="indent"><td>Payment Gateway (2%)</td><td class="right negative">−11</td><td class="right">2.0%</td></tr>
+<tr class="indent"><td>Forward Shipping</td><td class="right negative">−65</td><td class="right">12.1%</td></tr>
+<tr class="indent"><td>Packaging</td><td class="right negative">−25</td><td class="right">4.6%</td></tr>
+<tr class="subtotal-row"><td>Net Revenue</td><td class="right">384</td><td class="right">71.2%</td></tr>
+<tr class="indent"><td>COGS</td><td class="right negative">−95</td><td class="right">17.6%</td></tr>
+<tr class="subtotal-row"><td>Gross Profit</td><td class="right positive">289</td><td class="right positive">53.6%</td></tr>
+<tr class="indent"><td>Returns Cost (12% rate × ₹180)</td><td class="right negative">−22</td><td class="right">4.0%</td></tr>
+<tr class="indent"><td>Advertising (15% ACoS)</td><td class="right negative">−81</td><td class="right">15.0%</td></tr>
+<tr class="indent"><td>FBA Storage</td><td class="right negative">−12</td><td class="right">2.2%</td></tr>
+<tr class="total-row"><td>Contribution Margin</td><td class="right">174</td><td class="right">32.3%</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Key Insight:</strong> On this ₹539 sale, the brand keeps only ₹174 (32.3%) as contribution margin. Platform fees, shipping, returns, and advertising consume nearly 68% of the selling price. This is why many D2C brands are unprofitable online — the cost structure is brutal.
+</div>
+</div>`
+  },
+  {
+    id: 13, title: "eCommerce P&L — Part 2: Optimization", duration: "1 hour",
+    concepts: ["ACoS Optimization", "Return Rate Reduction", "Bundling Strategy", "D2C vs Marketplace"],
+    review: "summary",
+    content: `
+<div class="content-section">
+<h3>eCommerce P&L Optimization Strategies</h3>
+
+<h4>1. Reducing ACoS (Advertising Cost)</h4>
+<p>Advertising is often the largest controllable cost in eCommerce. Here's how to optimize:</p>
+<ul>
+<li><strong>Focus on exact-match keywords:</strong> Broad keywords waste money. "rosemary oil for hair" converts better than "hair oil"</li>
+<li><strong>Build organic rank:</strong> Every organic sale has 0% ACoS. Invest in getting reviews (>50 reviews dramatically improves organic ranking)</li>
+<li><strong>Optimize listing:</strong> Better images, A+ content, and video reduce ACoS by improving conversion rate</li>
+<li><strong>Target branded keywords:</strong> Bid on your own brand name — cheapest clicks, highest conversion</li>
+</ul>
+
+<h4>2. Reducing Return Rate</h4>
+<ul>
+<li>Accurate product descriptions (avoid overselling)</li>
+<li>Quality packaging to prevent transit damage</li>
+<li>Size/shade guides for applicable categories</li>
+<li>Customer education content</li>
+</ul>
+
+<h4>3. Bundling & AOV Strategy</h4>
+<p>Higher Average Order Value (AOV) spreads fixed costs across more revenue:</p>
+<div class="example-box">
+<div class="ex-title">Single Product vs. Bundle</div>
+<p><strong>Single Hair Oil (₹539):</strong> Shipping ₹65, CM = ₹174 (32.3%)<br>
+<strong>Hair Oil + Shampoo Bundle (₹899):</strong> Shipping ₹75 (barely more), CM = ₹370 (41.2%)<br><br>
+Bundling improved contribution margin by 9 percentage points because shipping and packaging costs are nearly the same for one item or two.</p>
+</div>
+
+<h4>4. D2C Website vs. Marketplace</h4>
+<table class="compare-table">
+<tr><th style="text-align:left">Factor</th><th>Marketplace</th><th>D2C Website</th></tr>
+<tr><td>Commission</td><td>8-15%</td><td>Payment gateway only (2%)</td></tr>
+<tr><td>Traffic</td><td>Free (built-in)</td><td>You pay (Meta/Google Ads)</td></tr>
+<tr><td>Customer Data</td><td>No access</td><td>Full access</td></tr>
+<tr><td>Brand Control</td><td>Limited</td><td>Complete</td></tr>
+<tr><td>CAC</td><td>Via ACoS</td><td>₹200-800 typical</td></tr>
+<tr><td>Repeat Rate</td><td>Low (platform loyalty)</td><td>High (if good CX)</td></tr>
+</table>
+</div>`
+  },
+  {
+    id: 14, title: "Meesho Platform — Complete Deep Dive", duration: "1.5 hours",
+    concepts: ["Meesho Model", "Seller P&L", "Penalty Structure", "Meesho vs Amazon/Flipkart"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>Meesho — Full Business Model & Seller P&L</h3>
+
+<h4>How Meesho Works</h4>
+<p>Meesho started as a "reseller" platform where individuals (mostly women) could share product catalogs on WhatsApp and earn commissions. It has since evolved into a full marketplace where sellers list products and customers buy directly. Key characteristics:</p>
+<ul>
+<li><strong>Target audience:</strong> Tier 2-4 city customers looking for affordable products</li>
+<li><strong>Zero commission model:</strong> Meesho charges 0% commission (as of their current model) — they make money from advertising and logistics</li>
+<li><strong>Low price point:</strong> Average order value is ₹200-400, much lower than Amazon/Flipkart</li>
+<li><strong>Heavy COD:</strong> 70%+ orders are Cash on Delivery, leading to high return rates</li>
+<li><strong>Shipping charges:</strong> Meesho charges sellers for shipping based on weight and distance</li>
+</ul>
+
+<h4>Every Cost Header a Meesho Seller Faces</h4>
+
+<p><strong>1. Commission:</strong> Currently 0% (Meesho's differentiator). However, this may change — always check current rates.</p>
+<p><strong>2. Shipping Charges:</strong> ₹42-120 per order depending on weight slab and zone. This is the BIGGEST cost on Meesho because of low order values. On a ₹250 order, shipping of ₹55 is already 22% of revenue.</p>
+<p><strong>3. Return Shipping:</strong> When a customer returns, you pay for reverse logistics too. ₹30-80 per return. With Meesho's high return rates (15-30% in apparel), this is devastating.</p>
+<p><strong>4. Payment Settlement Cycle:</strong> Meesho settles payments 7-15 days after delivery confirmation. For COD orders, settlement takes even longer. This ties up working capital.</p>
+<p><strong>5. Penalty Structure:</strong></p>
+<ul>
+<li>Late dispatch penalty: ₹50-200 per order if not shipped within SLA</li>
+<li>Cancellation penalty: If you cancel an order after acceptance</li>
+<li>Quality penalty: If customer complaints exceed threshold</li>
+<li>These penalties can be 3-5% of revenue for poorly managed sellers</li>
+</ul>
+
+<h4>Step-by-Step Meesho Seller P&L (Per Order)</h4>
+<table class="fin-table">
+<tr><th>Line Item</th><th class="right">₹</th><th class="right">%</th></tr>
+<tr><td>Selling Price</td><td class="right">350</td><td class="right">100%</td></tr>
+<tr class="indent"><td>Commission (0%)</td><td class="right">0</td><td class="right">0%</td></tr>
+<tr class="indent"><td>Shipping Charge</td><td class="right negative">−55</td><td class="right">15.7%</td></tr>
+<tr class="indent"><td>GST on Shipping</td><td class="right negative">−10</td><td class="right">2.9%</td></tr>
+<tr class="subtotal-row"><td>Net Revenue</td><td class="right">285</td><td class="right">81.4%</td></tr>
+<tr class="indent"><td>COGS (Product Cost)</td><td class="right negative">−140</td><td class="right">40.0%</td></tr>
+<tr class="indent"><td>Packaging</td><td class="right negative">−15</td><td class="right">4.3%</td></tr>
+<tr class="subtotal-row"><td>Gross Profit</td><td class="right positive">130</td><td class="right positive">37.1%</td></tr>
+<tr class="indent"><td>Return Cost (25% rate × ₹120)</td><td class="right negative">−30</td><td class="right">8.6%</td></tr>
+<tr class="indent"><td>Penalties (avg ₹8/order)</td><td class="right negative">−8</td><td class="right">2.3%</td></tr>
+<tr class="indent"><td>Advertising (Meesho Ads)</td><td class="right negative">−25</td><td class="right">7.1%</td></tr>
+<tr class="total-row"><td>Contribution Margin</td><td class="right">67</td><td class="right">19.1%</td></tr>
+</table>
+
+<h4>Meesho vs. Amazon/Flipkart — Key Differences</h4>
+<table class="compare-table">
+<tr><th style="text-align:left">Factor</th><th>Meesho</th><th>Amazon</th><th>Flipkart</th></tr>
+<tr><td>Commission</td><td>0%</td><td>5-15%</td><td>5-15%</td></tr>
+<tr><td>Avg Order Value</td><td>₹250-400</td><td>₹600-1500</td><td>₹500-1200</td></tr>
+<tr><td>Return Rate</td><td>20-35%</td><td>8-15%</td><td>10-18%</td></tr>
+<tr><td>COD %</td><td>70%+</td><td>30-40%</td><td>35-45%</td></tr>
+<tr><td>Customer Segment</td><td>Tier 2-4</td><td>Tier 1-2</td><td>Tier 1-3</td></tr>
+<tr><td>Price Sensitivity</td><td>Extreme</td><td>Moderate</td><td>High</td></tr>
+<tr><td>Shipping Cost Impact</td><td>Devastating</td><td>Manageable</td><td>Manageable</td></tr>
+</table>
+
+<div class="warning-box">
+<div class="warn-title">Common Mistakes That Destroy Meesho P&L</div>
+<p>1. <strong>Pricing too low:</strong> Trying to compete on price when your COGS + shipping already eats 60%+ of revenue<br>
+2. <strong>Ignoring return rates:</strong> Not factoring 25%+ returns into pricing. Every 10% return rate increase destroys ~₹12 of margin per order<br>
+3. <strong>Poor packaging:</strong> Cheap packaging leads to transit damage → more returns → more costs<br>
+4. <strong>No quality control:</strong> Sending defective products triggers penalties AND returns — double hit<br>
+5. <strong>Cash flow blindness:</strong> With 15-day settlement + COD delays, sellers often run out of cash to buy inventory for new orders</p>
+</div>
+
+<div class="highlight">
+<strong>When Does Meesho Work?</strong> Meesho is viable if: (a) your COGS is very low (below 35% of SP), (b) your product is lightweight (lower shipping), (c) your return rate is below 15%, and (d) you have working capital to handle the settlement cycle. It works best for categories like accessories, home décor, and non-returnable items.
+</div>
+</div>`
+  },
+  {
+    id: 15, title: "Contribution Margin & Unit Economics", duration: "1 hour",
+    concepts: ["Contribution Margin", "Unit Economics", "CAC", "LTV", "Break-Even"],
+    review: "flashcards",
+    content: `
+<div class="content-section">
+<h3>Contribution Margin & Unit Economics</h3>
+<p>Contribution Margin (CM) answers: "After all variable costs, how much does each unit/order contribute toward paying fixed costs and generating profit?" This is the most critical metric for eCommerce and D2C businesses.</p>
+
+<div class="formula-box">
+Contribution Margin = Net Revenue − All Variable Costs<br><br>
+CM % = (Contribution Margin / Net Revenue) × 100
+</div>
+
+<h4>Why Contribution Margin ≠ Gross Margin</h4>
+<p>Gross Margin only subtracts COGS. Contribution Margin goes further and also subtracts ALL variable costs: shipping, returns, platform commissions, per-order advertising. In eCommerce, the difference between Gross Margin and Contribution Margin can be 20-30 percentage points!</p>
+
+<h4>Unit Economics — The Health Check</h4>
+<p><strong>CAC (Customer Acquisition Cost):</strong> How much you spend to get one new customer. CAC = Total Marketing Spend / New Customers Acquired. If you spend ₹5L on ads and get 1,000 new customers, CAC = ₹500.</p>
+
+<p><strong>LTV (Lifetime Value):</strong> Total revenue (or profit) from a customer over their entire relationship with your brand. If a customer orders 4 times over 2 years with an average contribution margin of ₹200 per order, LTV = ₹800.</p>
+
+<div class="formula-box">
+The Golden Rule: LTV > 3 × CAC<br><br>
+If LTV = ₹800 and CAC = ₹500 → LTV/CAC = 1.6x → UNPROFITABLE<br>
+If LTV = ₹800 and CAC = ₹200 → LTV/CAC = 4x → HEALTHY
+</div>
+
+<h4>Break-Even Analysis</h4>
+<div class="formula-box">
+Break-Even Units = Fixed Costs / Contribution Margin per Unit<br><br>
+Example:<br>
+Monthly Fixed Costs: ₹5,00,000<br>
+CM per unit: ₹200<br>
+Break-Even = 5,00,000 / 200 = 2,500 units/month
+</div>
+</div>`
+  },
+  {
+    id: 16, title: "Margins — Gross, Operating, Net Compared", duration: "1 hour",
+    concepts: ["Margin Benchmarks", "Margin Trends", "Margin Improvement Strategies"],
+    review: "summary",
+    content: `
+<div class="content-section">
+<h3>The Three Margins — Your Complete Toolkit</h3>
+
+<table class="fin-table">
+<tr><th>Margin Type</th><th>Formula</th><th>What It Tells You</th></tr>
+<tr><td><strong>Gross Margin</strong></td><td class="right">GP / Revenue</td><td>Product profitability</td></tr>
+<tr><td><strong>EBITDA Margin</strong></td><td class="right">EBITDA / Revenue</td><td>Operating efficiency</td></tr>
+<tr><td><strong>Net Margin</strong></td><td class="right">PAT / Revenue</td><td>Bottom-line profitability</td></tr>
+</table>
+
+<h4>Reading the Margin Waterfall</h4>
+<p>Think of margins as a waterfall. Revenue enters at the top. Each cost layer reduces the water flowing through. By the time you reach the bottom (Net Profit), you see what's left. A "margin waterfall" or "bridge chart" visualizes this beautifully — showing exactly where your revenue leaks.</p>
+
+<h4>Strategies to Improve Each Margin</h4>
+<p><strong>Improve Gross Margin:</strong> Negotiate raw material costs, improve manufacturing efficiency, reduce packaging cost, increase prices, shift mix toward higher-margin products.</p>
+<p><strong>Improve EBITDA Margin:</strong> Reduce headcount (or increase revenue per employee), negotiate better rent, cut unnecessary marketing spend, automate processes, improve sales productivity.</p>
+<p><strong>Improve Net Margin:</strong> Reduce debt (lower interest), optimize tax structure, minimize one-time expenses.</p>
+</div>`
+  },
+  {
+    id: 17, title: "Channel Comparison — Picking the Right Mix", duration: "1 hour",
+    concepts: ["Channel P&L Comparison", "Channel Mix Strategy", "Omnichannel"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>Channel P&L Comparison</h3>
+<p>Every channel has different economics. Smart businesses don't rely on a single channel — they build an optimal "channel mix" that maximizes profitability while maintaining growth.</p>
+
+<table class="compare-table">
+<tr><th style="text-align:left">Metric</th><th>Gen Trade</th><th>Mod Trade</th><th>Amazon</th><th>D2C</th><th>Meesho</th></tr>
+<tr><td>Gross Margin</td><td>62%</td><td>55%</td><td>55%</td><td>75%</td><td>50%</td></tr>
+<tr><td>CM %</td><td>48%</td><td>32%</td><td>28%</td><td>35%</td><td>18%</td></tr>
+<tr><td>Payment Terms</td><td>15d</td><td>60d</td><td>14d</td><td>0d</td><td>15d</td></tr>
+<tr><td>Return Rate</td><td>1%</td><td>2%</td><td>10%</td><td>8%</td><td>25%</td></tr>
+<tr><td>Scale Ease</td><td>Hard</td><td>Medium</td><td>Easy</td><td>Hard</td><td>Easy</td></tr>
+<tr><td>Brand Building</td><td>Low</td><td>High</td><td>Medium</td><td>High</td><td>Low</td></tr>
+</table>
+
+<div class="highlight">
+<strong>The Smart Channel Strategy:</strong><br>
+• <strong>General Trade</strong> for profitability and cash flow<br>
+• <strong>Modern Trade</strong> for brand visibility and volume<br>
+• <strong>Amazon/Flipkart</strong> for scale and discovery<br>
+• <strong>D2C Website</strong> for margins and customer data<br>
+• <strong>Meesho</strong> for Tier 2-4 reach (only if unit economics work)<br><br>
+The ideal channel mix depends on your brand's stage. Early-stage brands should focus on 1-2 channels. Scaled brands should diversify across 3-4 channels.
+</div>
+</div>`
+  },
+  {
+    id: 18, title: "P&L Analysis — Reading Financial Statements", duration: "1.5 hours",
+    concepts: ["Trend Analysis", "Variance Analysis", "Common-Size P&L", "Key Ratios"],
+    review: "flashcards",
+    content: `
+<div class="content-section">
+<h3>How to Read and Analyze a P&L Statement</h3>
+
+<h4>1. Common-Size P&L</h4>
+<p>Express every line as a percentage of Net Revenue. This instantly shows you what proportion of each rupee of revenue goes to each cost. Makes comparison across time periods and companies easy.</p>
+
+<h4>2. Trend Analysis</h4>
+<p>Compare the same P&L line item over 3-6 months or YoY. Look for: Revenue growth rate, Gross margin trend (improving or declining?), OpEx as % of revenue (are costs growing faster than revenue?), EBITDA margin direction.</p>
+
+<h4>3. Variance Analysis</h4>
+<p>Compare actual results vs. budget/plan. For every significant variance (>5%), dig into WHY:</p>
+<ul>
+<li>Revenue lower than plan? → Volume issue or price issue?</li>
+<li>COGS % higher? → Raw material price increase or wastage?</li>
+<li>Marketing overspend? → Which campaigns drove it?</li>
+</ul>
+
+<h4>Key Ratios from P&L</h4>
+<div class="formula-box">
+Revenue Growth % = (This Period Rev − Last Period Rev) / Last Period Rev × 100<br><br>
+Gross Margin % = Gross Profit / Net Revenue × 100<br><br>
+EBITDA Margin % = EBITDA / Net Revenue × 100<br><br>
+Net Margin % = PAT / Net Revenue × 100<br><br>
+Operating Expense Ratio = Total OpEx / Net Revenue × 100<br><br>
+Cost-to-Serve = Total Fulfillment Costs / Number of Orders
+</div>
+</div>`
+  },
+  {
+    id: 19, title: "Building a P&L from Scratch", duration: "1.5 hours",
+    concepts: ["P&L Template", "Forecasting", "Scenario Planning"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>Building a P&L from Scratch</h3>
+<p>Now you're going to put everything together. Building a P&L means creating a structured financial statement that captures all revenue and costs for a business or product line.</p>
+
+<h4>Step-by-Step Process</h4>
+<p><strong>Step 1 — Start with Revenue:</strong> How many units will you sell? At what price? Through which channels?</p>
+<p><strong>Step 2 — Calculate COGS:</strong> What does each unit cost to make/buy?</p>
+<p><strong>Step 3 — Add Channel Costs:</strong> Commissions, shipping, returns for each channel.</p>
+<p><strong>Step 4 — Add Operating Expenses:</strong> Team, office, marketing, technology.</p>
+<p><strong>Step 5 — Add Below-the-Line:</strong> Depreciation, interest, tax.</p>
+<p><strong>Step 6 — Sense-Check:</strong> Are margins in line with industry benchmarks? Does the cash flow support the growth plan?</p>
+
+<h4>Scenario Planning</h4>
+<p>Always build 3 scenarios:</p>
+<ul>
+<li><strong>Conservative (Base):</strong> Realistic growth, no miracles</li>
+<li><strong>Optimistic (Bull):</strong> Everything goes well, higher growth</li>
+<li><strong>Pessimistic (Bear):</strong> Things go wrong — lower sales, higher costs</li>
+</ul>
+
+<div class="highlight">
+<strong>The P&L is not just a report — it's a management tool.</strong> Use it to make decisions: Should we launch this product? Can we afford to hire 3 more salespeople? What happens if we give 5% more discount? A well-built P&L model answers all these questions.
+</div>
+</div>`
+  },
+  {
+    id: 20, title: "Capstone — Your P&L Mastery Assessment", duration: "1.5 hours",
+    concepts: ["Complete P&L Review", "Case Study", "Self-Assessment"],
+    review: "practice",
+    content: `
+<div class="content-section">
+<h3>Capstone Assessment — Prove Your Mastery</h3>
+<p>Congratulations on reaching the final session! This session tests everything you've learned. Complete the following tasks to prove P&L mastery:</p>
+
+<h4>Task 1: Build a Complete Channel P&L</h4>
+<p>Build a P&L for a hypothetical beauty brand selling through all 4 channels (GT, MT, Amazon, D2C) with monthly revenue of ₹50L. Include all cost headers for each channel and calculate blended margins.</p>
+
+<h4>Task 2: Distributor ROI Optimization</h4>
+<p>Your distributor's ROI has fallen to 10%. Identify 5 specific actions to improve it to 20%+ within 3 months. Quantify the impact of each action.</p>
+
+<h4>Task 3: eCommerce Decision</h4>
+<p>Your brand is considering launching on Meesho. Your product costs ₹110 to make, and the target selling price is ₹349. With expected 22% return rate and ₹55 shipping, should you launch? Build the unit economics and make a recommendation.</p>
+
+<h4>Task 4: P&L Variance Analysis</h4>
+<p>Your EBITDA margin dropped from 22% last quarter to 16% this quarter on similar revenue. What questions would you ask and what data would you look at to diagnose the problem?</p>
+
+<div class="highlight">
+<strong>If you can confidently answer all 4 tasks above, you have achieved functional P&L mastery.</strong> You can now read, build, analyze, and make decisions using P&L statements — a skill that puts you ahead of most business professionals.
+</div>
+</div>`
+  }
+];
+
+// ============ LEVELS DATA ============
+const levels = [
+  {
+    id: 1, name: "Complete Beginner", color: "var(--lvl1)", icon: "🌱",
+    desc: "You understand what a P&L is, can name its main sections, and know the basic formula: Revenue − Costs = Profit.",
+    concepts: ["P&L structure (Revenue → Gross Profit → EBITDA → Net Profit)", "Difference between Revenue, Profit, and Margin", "What COGS means and why it matters", "Reading a simple P&L table"],
+    milestone: "Write out the P&L structure from memory (all major lines from Gross Revenue to Net Profit) and explain each line in one sentence.",
+    sessions: [1, 2, 3]
+  },
+  {
+    id: 2, name: "Foundational Understanding", color: "var(--lvl2)", icon: "📘",
+    desc: "You can calculate gross margin, understand fixed vs. variable costs, and explain the difference between EBITDA and Net Profit.",
+    concepts: ["Gross Margin calculation and benchmarks", "Fixed vs. Variable costs", "EBITDA calculation and why investors care", "Operating Leverage concept", "Primary vs. Secondary Sales"],
+    milestone: "Given a set of numbers (revenue, COGS, operating expenses, depreciation, interest, tax), calculate all margins (Gross, EBITDA, Net) and explain whether the business is healthy.",
+    sessions: [4, 5, 6, 7]
+  },
+  {
+    id: 3, name: "Intermediate Practitioner", color: "var(--lvl3)", icon: "⚡",
+    desc: "You can analyze P&L across different channels (retail, distributor, eCommerce) and understand how each channel's cost structure works.",
+    concepts: ["Retail P&L (store-level economics)", "Distributor P&L and margin structure", "eCommerce cost headers (commission, shipping, returns, ACoS)", "Contribution Margin vs. Gross Margin", "Channel comparison and trade-offs"],
+    milestone: "Build a side-by-side P&L comparison for the same product sold through General Trade, Amazon, and D2C — showing all cost lines and explaining which channel is most profitable and why.",
+    sessions: [8, 9, 10, 11, 12]
+  },
+  {
+    id: 4, name: "Advanced Analyst", color: "var(--lvl4)", icon: "🔥",
+    desc: "You can build P&L models, perform variance analysis, calculate Distributor ROI, and optimize unit economics across channels.",
+    concepts: ["Distributor ROI calculation and optimization", "Unit Economics (CAC, LTV, Break-Even)", "P&L Variance Analysis", "Margin waterfall interpretation", "Meesho/platform-specific P&L"],
+    milestone: "Build a complete P&L model for a brand selling through 3 channels with all cost headers, calculate Distributor ROI, and present 5 actionable recommendations to improve overall profitability by 5%.",
+    sessions: [13, 14, 15, 16]
+  },
+  {
+    id: 5, name: "Professional / Strategic Thinker", color: "var(--lvl5)", icon: "👑",
+    desc: "You can make strategic business decisions using P&L data, build forecasts, run scenarios, and advise on channel strategy.",
+    concepts: ["Channel mix optimization", "Scenario planning (bull/base/bear)", "P&L forecasting and budgeting", "Strategic decision-making using P&L", "Teaching P&L to others"],
+    milestone: "Complete the Capstone Assessment: Build a multi-channel P&L, solve a distributor ROI problem, make a platform launch decision, and diagnose a margin decline — all with real numbers.",
+    sessions: [17, 18, 19, 20]
+  }
+];
+
+// ============ CHANNELS DATA ============
+const channels = [
+  {
+    id: "retail", name: "Retail P&L", icon: "🏪", color: "var(--retail)", colorDim: "var(--retail-dim)",
+    cssClass: "channel-retail",
+    desc: "Store-level economics, margins, shrinkage, and modern vs. general trade.",
+    content: function() { return sessions[7].content + sessions[8].content; }
+  },
+  {
+    id: "distributor", name: "Distributor P&L", icon: "🚛", color: "var(--distributor)", colorDim: "var(--distributor-dim)",
+    cssClass: "channel-distributor",
+    desc: "How distributors make money, cost structure, credit, and margin analysis.",
+    content: function() { return sessions[9].content; }
+  },
+  {
+    id: "roi", name: "Distributor ROI", icon: "📐", color: "var(--roi)", colorDim: "var(--roi-dim)",
+    cssClass: "channel-roi",
+    desc: "Complete ROI deep dive with formulas, benchmarks, and optimization.",
+    content: function() { return sessions[10].content; }
+  },
+  {
+    id: "ecom", name: "eCommerce P&L", icon: "🛒", color: "var(--ecom)", colorDim: "var(--ecom-dim)",
+    cssClass: "channel-ecom",
+    desc: "Marketplace commissions, shipping, returns, ACoS, and unit economics.",
+    content: function() { return sessions[11].content + sessions[12].content; }
+  },
+  {
+    id: "meesho", name: "Meesho Platform", icon: "💜", color: "var(--meesho)", colorDim: "var(--meesho-dim)",
+    cssClass: "channel-meesho",
+    desc: "Meesho business model, seller P&L, penalties, and platform comparison.",
+    content: function() { return sessions[13].content; }
+  }
+];
+
+// ============ FLASHCARDS DATA ============
+const flashcards = [
+  { term: "P&L Statement", def: "A financial report showing Revenue, Costs, and Profit/Loss over a period. Also called Income Statement." },
+  { term: "Gross Revenue", def: "Total sales billed before any deductions like returns, discounts, or allowances." },
+  { term: "Net Revenue (NSV)", def: "Revenue after subtracting returns, trade discounts, scheme discounts, and credit notes. The 'real' top line." },
+  { term: "COGS", def: "Cost of Goods Sold — direct costs of making/buying the product: raw materials, packaging, manufacturing labor." },
+  { term: "Gross Profit", def: "Net Revenue minus COGS. Shows how much you make from the product itself before any operating costs." },
+  { term: "Gross Margin %", def: "Gross Profit divided by Net Revenue × 100. Indicates product-level profitability." },
+  { term: "Operating Expenses", def: "Costs of running the business not directly tied to making the product: rent, salaries, marketing, logistics." },
+  { term: "EBITDA", def: "Earnings Before Interest, Tax, Depreciation & Amortization. Measures core operating profitability." },
+  { term: "Net Profit (PAT)", def: "Profit After Tax. The absolute bottom line — what remains after ALL costs including tax." },
+  { term: "Primary Sales", def: "Sales from company to distributor. What appears in the company's P&L." },
+  { term: "Secondary Sales", def: "Sales from distributor to retailer. Indicates actual market demand." },
+  { term: "Tertiary Sales", def: "Sales from retailer to end consumer. The ultimate measure of demand." },
+  { term: "Trade Discount", def: "Price reduction given to the distributor/retailer off the list price. Part of the channel margin structure." },
+  { term: "Scheme Discount", def: "Temporary promotional discounts (e.g., buy 10 get 1 free) used to push volume." },
+  { term: "Shrinkage", def: "Inventory loss due to theft, damage, expiry, or miscounting. Typically 1.5-3% in modern trade." },
+  { term: "Landed Cost", def: "Total cost to get a finished product to the warehouse ready to sell: COGS + freight + duties + testing." },
+  { term: "Contribution Margin", def: "Revenue minus ALL variable costs (COGS + shipping + commissions + returns). What each unit contributes to fixed costs." },
+  { term: "Operating Leverage", def: "The effect where fixed costs cause profit to grow faster than revenue once break-even is crossed." },
+  { term: "Depreciation", def: "Spreading the cost of physical assets (machines, vehicles) over their useful life as an annual expense." },
+  { term: "Distributor ROI", def: "Return on Investment = (Monthly Net Profit / Total Capital Employed) × 12. Healthy ROI is 18-30%." },
+  { term: "ACoS", def: "Advertising Cost of Sales = Ad Spend / Ad Revenue. Lower is better. Healthy for beauty: 10-18%." },
+  { term: "RoAS", def: "Return on Ad Spend = Revenue / Ad Spend. The inverse of ACoS. 5x RoAS = ₹5 revenue per ₹1 ad spend." },
+  { term: "CAC", def: "Customer Acquisition Cost = Total Marketing Spend / New Customers. What it costs to get one new customer." },
+  { term: "LTV", def: "Lifetime Value — total profit from a customer over their entire relationship with your brand." },
+  { term: "Break-Even", def: "The point where total revenue equals total costs. Zero profit, zero loss. Units needed = Fixed Costs / CM per unit." },
+  { term: "FBA", def: "Fulfilled by Amazon — Amazon stores and ships your products. Charges storage + fulfillment fees." },
+  { term: "MRP", def: "Maximum Retail Price — the highest price at which a product can be sold to consumers in India." },
+  { term: "Margin Mix", def: "The weighted average margin across all products. Overall margin depends on WHAT sells, not just how much." },
+  { term: "Working Capital", def: "Money locked in inventory + receivables − payables. The cash needed to run daily operations." },
+  { term: "Variance Analysis", def: "Comparing actual P&L results vs. budget to identify and explain differences. Key management tool." },
+  { term: "Common-Size P&L", def: "P&L where every line is expressed as % of Net Revenue. Makes comparison across periods/companies easy." },
+  { term: "Channel Mix", def: "The proportion of sales through each channel (GT, MT, eCommerce, D2C). Affects blended margins." },
+  { term: "COD (Cash on Delivery)", def: "Customer pays at delivery. High on Meesho (70%+). Increases return rates and delays payment settlement." },
+  { term: "Reverse Logistics", def: "Cost of shipping returned products back from customer. Major cost in eCommerce (₹40-80/return)." },
+  { term: "FEFO", def: "First Expiry, First Out — inventory management method to minimize expiry losses. Critical for FMCG." }
+];
+
+// ============ APP LOGIC ============
+
+// Tab switching
+function switchTab(tab) {
+  state.lastTab = tab;
+  saveState();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.tab-item[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById('tabContent').scrollTo(0, 0);
+}
+
+// Update home stats
+function updateHome() {
+  const completed = state.completedSessions.length;
+  let hours = 0;
+  state.completedSessions.forEach(id => {
+    const s = sessions.find(x => x.id === id);
+    if (s) hours += parseFloat(s.duration);
+  });
+  const pct = Math.round((hours / 20) * 100);
+  document.getElementById('homeProgressPct').textContent = pct + '%';
+  document.getElementById('homeProgressBar').style.width = pct + '%';
+  document.getElementById('homeProgressText').textContent = hours + ' of 20 hours completed';
+  document.getElementById('statHours').textContent = hours;
+  document.getElementById('statLevel').textContent = state.currentLevel;
+  document.getElementById('statTopics').textContent = completed;
+  document.getElementById('studyProgressPct').textContent = hours + '/20 hrs';
+  document.getElementById('studyProgressBar').style.width = pct + '%';
+}
+
+// Continue Learning
+function continueLearning() {
+  const nextSession = sessions.find(s => !state.completedSessions.includes(s.id));
+  if (nextSession) {
+    openSessionDetail(nextSession.id);
+  } else {
+    switchTab('study');
+  }
+}
+
+// ============ RENDER SESSIONS ============
+function renderSessions() {
+  const container = document.getElementById('sessionsList');
+  container.innerHTML = sessions.map((s, i) => {
+    const isCompleted = state.completedSessions.includes(s.id);
+    const isLocked = i > 0 && !state.completedSessions.includes(sessions[i-1].id) && !isCompleted;
+    const statusClass = isCompleted ? 'badge-green' : isLocked ? '' : 'badge-blue';
+    const statusText = isCompleted ? '✓ Done' : isLocked ? '🔒 Locked' : '● Active';
+    const bgColor = isCompleted ? 'var(--accent-dim)' : 'var(--bg3)';
+    const numColor = isCompleted ? 'var(--accent)' : isLocked ? 'var(--text3)' : 'var(--ecom)';
+    
+    return `
+      <div class="session-card" style="opacity:${isLocked ? 0.5 : 1}">
+        <div class="session-header" onclick="${isLocked ? '' : `openSessionDetail(${s.id})`}">
+          <div class="session-num" style="background:${bgColor};color:${numColor};">${s.id}</div>
+          <div class="session-info">
+            <div class="session-title">${s.title}</div>
+            <div class="session-meta">${s.duration} · ${s.concepts.length} concepts · Review: ${s.review}</div>
+          </div>
+          <span class="badge ${statusClass}" style="font-size:10px;">${statusText}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openSessionDetail(id) {
+  const s = sessions.find(x => x.id === id);
+  if (!s) return;
+  state.lastSession = id;
+  saveState();
+  document.getElementById('sessionDetailTitle').textContent = `Session ${s.id}: ${s.title}`;
+  
+  const isCompleted = state.completedSessions.includes(s.id);
+  
+  let reviewHTML = '';
+  if (s.review === 'flashcards') {
+    reviewHTML = `<div class="card" style="text-align:center;padding:20px;margin-top:20px;background:var(--accent-dim);border-color:rgba(92,255,149,0.15);">
+      <h4 style="color:var(--accent);margin-bottom:8px;">📝 15-Min Review Activity: Flashcards</h4>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px;">Test yourself on the key terms from this session using the Flashcards tab.</p>
+      <button class="btn btn-primary btn-sm" onclick="closeSessionDetail();switchTab('flashcards');">Open Flashcards</button>
+    </div>`;
+  } else if (s.review === 'summary') {
+    reviewHTML = `<div class="card" style="padding:20px;margin-top:20px;background:rgba(116,192,252,0.06);border-color:rgba(116,192,252,0.15);">
+      <h4 style="color:var(--ecom);margin-bottom:8px;">📝 15-Min Review Activity: Summary Writing</h4>
+      <p style="font-size:13px;color:var(--text2);">Write a 5-sentence summary of what you learned in this session. Cover: the main concept, why it matters, the key formula, one real-world example, and one mistake to avoid. Writing it out cements the learning.</p>
+    </div>`;
+  } else {
+    reviewHTML = `<div class="card" style="padding:20px;margin-top:20px;background:var(--distributor-dim);border-color:rgba(255,169,77,0.15);">
+      <h4 style="color:var(--distributor);margin-bottom:8px;">📝 15-Min Review Activity: Practice Problem</h4>
+      <p style="font-size:13px;color:var(--text2);">Grab a pen and paper. Using the concepts from this session, calculate the key metrics for a product of your choice. Plug in your own numbers and verify your understanding.</p>
+    </div>`;
+  }
+  
+  document.getElementById('sessionDetailBody').innerHTML = `
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <span class="badge badge-blue">${s.duration}</span>
+        <span class="badge badge-green">${s.concepts.length} concepts</span>
+      </div>
+      <p class="label" style="margin-bottom:8px;">KEY CONCEPTS</p>
+      ${s.concepts.map(c => `<span class="badge badge-orange" style="margin:2px 4px 2px 0;">${c}</span>`).join('')}
+    </div>
+    ${s.content}
+    ${reviewHTML}
+    <div style="margin-top:24px;">
+      ${isCompleted ? 
+        `<button class="btn btn-outline btn-block" onclick="uncompleteSession(${s.id})">↩ Mark Incomplete</button>` :
+        `<button class="btn btn-primary btn-block" onclick="completeSession(${s.id})">✓ Mark as Complete</button>`
+      }
+    </div>
+  `;
+  document.getElementById('sessionDetail').classList.add('open');
+}
+
+function closeSessionDetail() {
+  document.getElementById('sessionDetail').classList.remove('open');
+}
+
+function completeSession(id) {
+  if (!state.completedSessions.includes(id)) {
+    state.completedSessions.push(id);
+    // Check level progression
+    levels.forEach(lvl => {
+      const allDone = lvl.sessions.every(sid => state.completedSessions.includes(sid));
+      if (allDone && state.currentLevel < lvl.id + 1) {
+        state.currentLevel = Math.min(lvl.id + 1, 5);
+      }
+    });
+    saveState();
+    updateHome();
+    renderSessions();
+    renderLevels();
+    closeSessionDetail();
+  }
+}
+
+function uncompleteSession(id) {
+  state.completedSessions = state.completedSessions.filter(x => x !== id);
+  saveState();
+  updateHome();
+  renderSessions();
+  renderLevels();
+  closeSessionDetail();
+}
+
+// ============ RENDER LEVELS ============
+function renderLevels() {
+  const container = document.getElementById('levelPath');
+  container.innerHTML = levels.map((lvl, i) => {
+    const isUnlocked = lvl.id <= state.currentLevel;
+    const isCurrent = lvl.id === state.currentLevel;
+    const completedCount = lvl.sessions.filter(sid => state.completedSessions.includes(sid)).length;
+    
+    return `
+      ${i > 0 ? '<div class="level-connector"></div>' : ''}
+      <div class="level-node ${!isUnlocked ? 'locked' : ''} ${isCurrent ? 'current' : ''}" onclick="${isUnlocked ? `showLevelDetail(${lvl.id})` : ''}">
+        <div class="level-icon" style="background:${isUnlocked ? lvl.color.replace(')', ',0.15)').replace('var(', 'rgba(').replace('--lvl'+lvl.id, {1:'92,255,149',2:'116,192,252',3:'255,169,77',4:'255,107,107',5:'218,119,242'}[lvl.id]) : 'var(--bg3)'};">
+          ${lvl.icon}
+        </div>
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h4 style="font-size:14px;">Level ${lvl.id}: ${lvl.name}</h4>
+            <span style="font-size:11px;color:var(--text3);">${completedCount}/${lvl.sessions.length}</span>
+          </div>
+          <p style="font-size:12px;color:var(--text3);margin-top:4px;line-height:1.5;">${lvl.desc}</p>
+          <div class="progress-bar" style="height:4px;margin-top:8px;">
+            <div class="fill fill-green" style="width:${(completedCount/lvl.sessions.length)*100}%;"></div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function showLevelDetail(id) {
+  const lvl = levels.find(l => l.id === id);
+  if (!lvl) return;
+  document.getElementById('detailTitle').textContent = `Level ${lvl.id}: ${lvl.name}`;
+  document.getElementById('detailBody').innerHTML = `
+    <div class="content-section">
+      <h3>${lvl.icon} ${lvl.name}</h3>
+      <p>${lvl.desc}</p>
+      
+      <h4 style="margin-top:20px;">Key Concepts to Master</h4>
+      <ul>${lvl.concepts.map(c => `<li>${c}</li>`).join('')}</ul>
+      
+      <h4 style="margin-top:20px;">🎯 Milestone Task</h4>
+      <div class="highlight">${lvl.milestone}</div>
+      
+      <h4 style="margin-top:20px;">Sessions in This Level</h4>
+      ${lvl.sessions.map(sid => {
+        const s = sessions.find(x => x.id === sid);
+        const done = state.completedSessions.includes(sid);
+        return `<div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px;" onclick="closeDetail();openSessionDetail(${sid});">
+          <span style="font-size:16px;">${done ? '✅' : '○'}</span>
+          <div><div style="font-size:13px;font-weight:600;">${s.title}</div><div style="font-size:11px;color:var(--text3);">${s.duration}</div></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  document.getElementById('detailPage').classList.add('open');
+}
+
+// ============ RENDER CHANNELS ============
+function renderChannels() {
+  const container = document.getElementById('channelCards');
+  container.innerHTML = channels.map(ch => `
+    <div class="channel-card ${ch.cssClass}" onclick="openChannelDetail('${ch.id}')">
+      <div class="ch-icon">${ch.icon}</div>
+      <div class="ch-title">${ch.name}</div>
+      <div class="ch-desc">${ch.desc}</div>
+    </div>
+  `).join('');
+}
+
+function openChannelDetail(id) {
+  const ch = channels.find(c => c.id === id);
+  if (!ch) return;
+  document.getElementById('detailTitle').textContent = ch.name;
+  
+  let roiCalc = '';
+  if (id === 'roi') {
+    roiCalc = `
+    <div class="content-section" style="margin-top:20px;">
+      <h3>📐 Interactive ROI Calculator</h3>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:16px;">Plug in your distributor's numbers to calculate their ROI instantly.</p>
+      <div class="calc-group"><label class="calc-label">Monthly Secondary Sales (₹)</label><input class="calc-input" id="roi-sales" type="number" value="1500000" onchange="calcROI()"></div>
+      <div class="calc-group"><label class="calc-label">Basic Margin (%)</label><input class="calc-input" id="roi-margin" type="number" value="8" onchange="calcROI()"></div>
+      <div class="calc-group"><label class="calc-label">Scheme Income (%)</label><input class="calc-input" id="roi-scheme" type="number" value="2.5" onchange="calcROI()"></div>
+      <div class="calc-group"><label class="calc-label">Cash Discount (%)</label><input class="calc-input" id="roi-cd" type="number" value="1" onchange="calcROI()"></div>
+      <div class="calc-group"><label class="calc-label">Monthly Operating Costs (₹)</label><input class="calc-input" id="roi-costs" type="number" value="148000" onchange="calcROI()"></div>
+      <div class="calc-group"><label class="calc-label">Stock Holding (Days)</label><input class="calc-input" id="roi-stock" type="number" value="15" onchange="calcROI()"></div>
+      <div class="calc-group"><label class="calc-label">Debtor Days</label><input class="calc-input" id="roi-debtors" type="number" value="10" onchange="calcROI()"></div>
+      <div class="calc-result" id="roi-result"></div>
+    </div>`;
+  }
+  
+  document.getElementById('detailBody').innerHTML = ch.content() + roiCalc;
+  document.getElementById('detailPage').classList.add('open');
+  
+  if (id === 'roi') setTimeout(calcROI, 100);
+}
+
+function calcROI() {
+  const sales = parseFloat(document.getElementById('roi-sales').value) || 0;
+  const margin = parseFloat(document.getElementById('roi-margin').value) || 0;
+  const scheme = parseFloat(document.getElementById('roi-scheme').value) || 0;
+  const cd = parseFloat(document.getElementById('roi-cd').value) || 0;
+  const costs = parseFloat(document.getElementById('roi-costs').value) || 0;
+  const stockDays = parseFloat(document.getElementById('roi-stock').value) || 1;
+  const debtorDays = parseFloat(document.getElementById('roi-debtors').value) || 0;
+  
+  const purchasePrice = sales * (1 - margin/100);
+  const income = sales * (margin + scheme + cd) / 100;
+  const netProfit = income - costs;
+  const stockValue = (purchasePrice / 30) * stockDays;
+  const debtorValue = (sales / 30) * debtorDays;
+  const totalInvestment = stockValue + debtorValue;
+  const roiAnnual = totalInvestment > 0 ? (netProfit / totalInvestment) * 12 * 100 : 0;
+  
+  const resultEl = document.getElementById('roi-result');
+  const roiColor = roiAnnual >= 18 ? 'var(--accent)' : roiAnnual >= 12 ? 'var(--roi)' : 'var(--retail)';
+  const roiLabel = roiAnnual >= 18 ? 'Healthy ✓' : roiAnnual >= 12 ? 'Borderline ⚠' : 'Danger Zone ✗';
+  
+  resultEl.innerHTML = `
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:8px;">Annualized ROI</div>
+    <div style="font-family:var(--font-mono);font-size:36px;font-weight:700;color:${roiColor};">${roiAnnual.toFixed(1)}%</div>
+    <div style="font-size:12px;font-weight:700;color:${roiColor};margin-top:4px;">${roiLabel}</div>
+    <div style="font-size:11px;color:var(--text3);margin-top:12px;text-align:left;line-height:1.8;">
+      Monthly Income: ₹${Math.round(income).toLocaleString('en-IN')}<br>
+      Monthly Costs: ₹${Math.round(costs).toLocaleString('en-IN')}<br>
+      Monthly Net Profit: ₹${Math.round(netProfit).toLocaleString('en-IN')}<br>
+      Stock Investment: ₹${Math.round(stockValue).toLocaleString('en-IN')}<br>
+      Debtor Investment: ₹${Math.round(debtorValue).toLocaleString('en-IN')}<br>
+      Total Capital Employed: ₹${Math.round(totalInvestment).toLocaleString('en-IN')}
+    </div>`;
+}
+
+function closeDetail() {
+  document.getElementById('detailPage').classList.remove('open');
+}
+
+// ============ FLASHCARDS LOGIC ============
+let fcIndex = 0;
+let fcDeck = [];
+
+function initFlashcards() {
+  fcDeck = flashcards.filter(f => 
+    !state.fcKnown.includes(f.term) && !state.fcReview.includes(f.term)
+  );
+  fcIndex = 0;
+  updateFCStats();
+  showCurrentCard();
+}
+
+function updateFCStats() {
+  document.getElementById('fcKnown').textContent = state.fcKnown.length;
+  document.getElementById('fcReview').textContent = state.fcReview.length;
+  document.getElementById('fcRemaining').textContent = fcDeck.length;
+}
+
+function showCurrentCard() {
+  const card = document.getElementById('currentFlashcard');
+  card.classList.remove('flipped');
+  if (fcDeck.length === 0) {
+    document.getElementById('fcFront').textContent = '🎉 All Done!';
+    document.getElementById('fcBack').textContent = 'You\'ve reviewed all cards. Reset to start over.';
+    return;
+  }
+  const current = fcDeck[fcIndex % fcDeck.length];
+  document.getElementById('fcFront').textContent = current.term;
+  document.getElementById('fcBack').textContent = current.def;
+}
+
+function flipCard() {
+  document.getElementById('currentFlashcard').classList.toggle('flipped');
+}
+
+function markCard(action) {
+  if (fcDeck.length === 0) return;
+  const current = fcDeck[fcIndex % fcDeck.length];
+  if (action === 'known') {
+    state.fcKnown.push(current.term);
+  } else {
+    state.fcReview.push(current.term);
+  }
+  fcDeck = fcDeck.filter(f => f.term !== current.term);
+  saveState();
+  updateFCStats();
+  if (fcDeck.length > 0) {
+    fcIndex = fcIndex % fcDeck.length;
+  }
+  showCurrentCard();
+}
+
+function resetFlashcards() {
+  state.fcKnown = [];
+  state.fcReview = [];
+  saveState();
+  initFlashcards();
+}
+
+// ============ TOUCH SWIPE FOR FLASHCARDS ============
+let touchStartX = 0;
+let touchEndX = 0;
+const flashcardArea = document.getElementById('flashcardArea');
+if (flashcardArea) {
+  flashcardArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, false);
+  flashcardArea.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchEndX - touchStartX;
+    if (Math.abs(diff) > 60) {
+      if (diff > 0) markCard('known');
+      else markCard('review');
+    }
+  }, false);
+}
+
+// ============ INIT ============
+function init() {
+  renderSessions();
+  renderLevels();
+  renderChannels();
+  initFlashcards();
+  updateHome();
+  // Resume last tab
+  if (state.lastTab && state.lastTab !== 'home') {
+    switchTab(state.lastTab);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
